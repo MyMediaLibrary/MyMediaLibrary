@@ -844,6 +844,15 @@
     #settingsLogoutBtn,#settingsCloseBtn{padding:6px 16px;background:var(--bg);border:1px solid var(--border);color:var(--text)}
     #settingsSaveBtn{padding:6px 16px}
 
+    /* ── HISTORY CHEVRON ─────────────────────────────────────────────────── */
+    .scan-expand-chevron{display:inline-block;color:var(--muted);font-size:12px;transition:transform .15s ease}
+    .scan-tbl tr.is-open .scan-expand-chevron{transform:rotate(90deg)}
+
+    /* ── FILTER BADGE (mobile) ────────────────────────────────────────────── */
+    #mobileFilterBtn{position:relative}
+    .filter-badge{position:absolute;top:2px;right:2px;min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:var(--accent);color:#fff;font-size:10px;font-weight:700;display:none;align-items:center;justify-content:center}
+    .filter-badge.visible{display:flex}
+
     /* ── MOBILE FILTERS ───────────────────────────────────────────────────── */
     .mobile-filter-item{margin-bottom:var(--space-2)}
     #mobileScanCancelBtn{justify-content:center;background:var(--bg);border:1px solid var(--border);color:var(--text)}

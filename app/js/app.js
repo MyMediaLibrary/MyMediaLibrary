@@ -1342,6 +1342,27 @@ let allItems=[], categories=[], groups=[];
       if (!btn) return;
       btn.disabled = disabled;
     });
+    const badge = document.getElementById('mobileFilterBadge');
+    if (badge) {
+      let n = 0;
+      if (activeType !== 'all') n++;
+      if (activeGroup !== 'all') n++;
+      if (activeFolders.size > 0) n++;
+      if (activeResolutions.size > 0) n++;
+      if (activeProviders.size > 0) n++;
+      if (activeCodecs.size > 0) n++;
+      if (activeAudioCodecs.size > 0) n++;
+      if (activeGenres.size > 0) n++;
+      if (activeAudioChannels.size > 0) n++;
+      if (activeAudioLanguages.size > 0) n++;
+      if (activeQualityLevels.size > 0) n++;
+      if (isScoreEnabled() && (scoreMin > 0 || scoreMax < 100 || !includeNoScore)) n++;
+      if (recommendationTypeFilters.size > 0) n++;
+      if (recommendationPriorityFilters.size > 0) n++;
+      if (getSearchQuery().length > 0) n++;
+      badge.textContent = n;
+      badge.classList.toggle('visible', n > 0);
+    }
   }
 
   function resetAllFilters() {
@@ -2752,7 +2773,7 @@ let allItems=[], categories=[], groups=[];
         + '<td><span class="pill" style="font-size:11px">' + trig + '</span></td>'
         + '<td><span class="pill ' + st + '" style="font-size:11px">' + stLabel + '</span></td>'
         + '<td style="font-family:var(--font-mono);font-size:12px">' + dur + '</td>'
-        + '<td style="color:var(--muted);font-size:12px">▸</td>'
+        + '<td><span class="scan-expand-chevron">▸</span></td>'
         + '</tr>'
         + detailRow;
     }).join('');
@@ -2845,7 +2866,10 @@ let allItems=[], categories=[], groups=[];
       : '<div style="color:var(--muted);font-size:12px;padding:8px 0">' + t('dashboard.no_scans') + '</div>';
 
     const activityCard = '<div class="stats-block" style="padding:var(--space-3)">'
-      + '<div style="font-weight:600;font-size:13px;margin-bottom:10px">' + t('dashboard.activity_title') + '</div>'
+      + '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">'
+      + '<span style="font-weight:600;font-size:13px">' + t('dashboard.activity_title') + '</span>'
+      + '<button class="dash-link-btn" data-tab="history">Voir tout</button>'
+      + '</div>'
       + activityRows
       + '</div>';
 
@@ -2853,7 +2877,10 @@ let allItems=[], categories=[], groups=[];
     let recoCard;
     if (!recos || !recos.items || !recos.items.length) {
       recoCard = '<div class="stats-block" style="padding:var(--space-3)">'
-        + '<div style="font-weight:600;font-size:13px;margin-bottom:10px">' + t('nav.recommendations') + '</div>'
+        + '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">'
+        + '<span style="font-weight:600;font-size:13px">' + t('nav.recommendations') + '</span>'
+        + '<button class="dash-link-btn" data-tab="recommendations">Voir tout</button>'
+        + '</div>'
         + '<div style="color:var(--muted);font-size:12px">' + t('dashboard.no_recos') + '</div>'
         + '</div>';
     } else {
@@ -2875,7 +2902,10 @@ let allItems=[], categories=[], groups=[];
         + '</div>'
       ).join('');
       recoCard = '<div class="stats-block" style="padding:var(--space-3)">'
-        + '<div style="font-weight:600;font-size:13px;margin-bottom:10px">' + t('nav.recommendations') + ' <span style="color:var(--muted);font-weight:400">' + ri.length + '</span></div>'
+        + '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">'
+        + '<span style="font-weight:600;font-size:13px">' + t('nav.recommendations') + ' <span style="color:var(--muted);font-weight:400">' + ri.length + '</span></span>'
+        + '<button class="dash-link-btn" data-tab="recommendations">Voir tout</button>'
+        + '</div>'
         + rows2
         + '</div>';
     }

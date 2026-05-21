@@ -332,6 +332,13 @@
       return;
     }
 
+    // Dashboard "see all" nav buttons
+    var dashLink = e.target.closest('.dash-link-btn[data-tab]');
+    if (dashLink) {
+      switchTab(dashLink.dataset.tab);
+      return;
+    }
+
     // Scan history row expand/collapse
     var scanRow = e.target.closest('.scan-tbl tr.expandable');
     if (scanRow) {
