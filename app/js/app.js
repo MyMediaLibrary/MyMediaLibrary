@@ -2787,7 +2787,7 @@ let allItems=[], categories=[], groups=[];
       return item.error ? 'warn' : 'ok';
     }
     function histTrigger(raw) {
-      return {cron:'Cron',manual:'Manuel',startup:'Démarrage',save_settings:'Paramètres',api:'API'}[raw] || raw || '—';
+      return {cron:'Cron',manual:t('common.trigger.manual'),startup:t('common.trigger.startup'),save_settings:t('common.trigger.save_settings'),api:'API'}[raw] || raw || '—';
     }
     function fmtRelDate(iso) {
       if (!iso) return '—';
@@ -2814,19 +2814,19 @@ let allItems=[], categories=[], groups=[];
 
     // ── KPI row ──────────────────────────────────────────
     const kpisHTML = '<div class="dashboard-kpis">'
-      + kpi('Médias', totalItems, totalItems === 0 ? 'Aucun média' : items.filter(i=>i.type==='movie').length + ' films · ' + items.filter(i=>i.type==='tv').length + ' séries')
-      + kpi('Stockage', fmtSize(totalBytes), totalItems ? Math.round(totalBytes / totalItems / 1024 / 1024) + ' Mo / média en moy.' : '')
-      + kpi('Score moyen', avgScore !== null ? avgScore + ' / 100' : 'N/A', scored.length + ' / ' + totalItems + ' évalués')
-      + kpi('Dernier scan',
-          lastScan ? '<span class="pill ' + histStatus(lastScan) + '" style="font-size:13px">' + {ok:'OK',warn:'Avert.',danger:'Erreur'}[histStatus(lastScan)] + '</span>' : '—',
-          lastScan ? fmtRelDate(lastScan.started_at) : 'Aucun scan')
+      + kpi(t('dashboard.kpi.media'), totalItems, totalItems === 0 ? t('dashboard.kpi.no_media') : items.filter(i=>i.type==='movie').length + ' ' + t('dashboard.kpi.movies') + ' · ' + items.filter(i=>i.type==='tv').length + ' ' + t('dashboard.kpi.series'))
+      + kpi(t('dashboard.kpi.storage'), fmtSize(totalBytes), totalItems ? Math.round(totalBytes / totalItems / 1024 / 1024) + ' ' + t('dashboard.kpi.avg_size') : '')
+      + kpi(t('dashboard.kpi.avg_score'), avgScore !== null ? avgScore + ' / 100' : 'N/A', scored.length + ' / ' + totalItems + ' ' + t('dashboard.kpi.scored_count'))
+      + kpi(t('dashboard.kpi.last_scan'),
+          lastScan ? '<span class="pill ' + histStatus(lastScan) + '" style="font-size:13px">' + {ok:'OK',warn:t('common.scan_status.warn'),danger:t('common.scan_status.danger')}[histStatus(lastScan)] + '</span>' : '—',
+          lastScan ? fmtRelDate(lastScan.started_at) : t('dashboard.kpi.no_scan'))
       + '</div>';
 
     // ── Empty state ──────────────────────────────────────
     if (totalItems === 0) {
       return '<div style="padding:var(--space-3)">' + kpisHTML
-        + '<div class="tab-placeholder"><div class="tab-placeholder-title">Bibliothèque vide</div>'
-        + '<div class="tab-placeholder-desc">Lancez un premier scan pour remplir votre bibliothèque.</div></div>'
+        + '<div class="tab-placeholder"><div class="tab-placeholder-title">' + t('dashboard.empty_title') + '</div>'
+        + '<div class="tab-placeholder-desc">' + t('dashboard.empty_desc') + '</div></div>'
         + '</div>';
     }
 
@@ -2835,17 +2835,17 @@ let allItems=[], categories=[], groups=[];
     const activityRows = recentScans.length
       ? recentScans.map(h => {
           const st = histStatus(h);
-          const stLabel = {ok:'OK',warn:'Avert.',danger:'Erreur'}[st];
+          const stLabel = {ok:'OK',warn:t('common.scan_status.warn'),danger:t('common.scan_status.danger')}[st];
           return '<div style="display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--border-soft);font-size:12px">'
             + '<span class="pill ' + st + '" style="font-size:10px;min-width:44px;text-align:center">' + stLabel + '</span>'
             + '<span style="color:var(--muted)">' + fmtRelDate(h.started_at) + '</span>'
             + '<span>' + histTrigger(h.trigger_type) + '</span>'
             + '</div>';
         }).join('')
-      : '<div style="color:var(--muted);font-size:12px;padding:8px 0">Aucun scan enregistré</div>';
+      : '<div style="color:var(--muted);font-size:12px;padding:8px 0">' + t('dashboard.no_scans') + '</div>';
 
     const activityCard = '<div class="stats-block" style="padding:var(--space-3)">'
-      + '<div style="font-weight:600;font-size:13px;margin-bottom:10px">Activité récente</div>'
+      + '<div style="font-weight:600;font-size:13px;margin-bottom:10px">' + t('dashboard.activity_title') + '</div>'
       + activityRows
       + '</div>';
 
@@ -2853,8 +2853,8 @@ let allItems=[], categories=[], groups=[];
     let recoCard;
     if (!recos || !recos.items || !recos.items.length) {
       recoCard = '<div class="stats-block" style="padding:var(--space-3)">'
-        + '<div style="font-weight:600;font-size:13px;margin-bottom:10px">Recommandations</div>'
-        + '<div style="color:var(--muted);font-size:12px">Aucune recommandation — activez les recommandations dans les paramètres.</div>'
+        + '<div style="font-weight:600;font-size:13px;margin-bottom:10px">' + t('nav.recommendations') + '</div>'
+        + '<div style="color:var(--muted);font-size:12px">' + t('dashboard.no_recos') + '</div>'
         + '</div>';
     } else {
       const ri = recos.items;
@@ -2863,11 +2863,11 @@ let allItems=[], categories=[], groups=[];
       const space = ri.filter(r => r.recommendation_type === 'space').length;
       const langs = ri.filter(r => r.recommendation_type === 'languages').length;
       const rows2 = [
-        ['Total', ri.length],
-        ['Haute priorité', high],
-        ['Qualité', quality],
-        ['Espace', space],
-        ['Langues', langs],
+        [t('dashboard.recos.total'), ri.length],
+        [t('dashboard.recos.high'), high],
+        [t('dashboard.recos.quality'), quality],
+        [t('dashboard.recos.space'), space],
+        [t('dashboard.recos.langs'), langs],
       ].map(([label, count]) =>
         '<div style="display:flex;justify-content:space-between;font-size:12px;padding:4px 0;border-bottom:1px solid var(--border-soft)">'
         + '<span style="color:var(--muted)">' + label + '</span>'
@@ -2875,7 +2875,7 @@ let allItems=[], categories=[], groups=[];
         + '</div>'
       ).join('');
       recoCard = '<div class="stats-block" style="padding:var(--space-3)">'
-        + '<div style="font-weight:600;font-size:13px;margin-bottom:10px">Recommandations <span style="color:var(--muted);font-weight:400">' + ri.length + '</span></div>'
+        + '<div style="font-weight:600;font-size:13px;margin-bottom:10px">' + t('nav.recommendations') + ' <span style="color:var(--muted);font-weight:400">' + ri.length + '</span></div>'
         + rows2
         + '</div>';
     }

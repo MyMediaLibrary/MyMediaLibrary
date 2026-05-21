@@ -559,7 +559,31 @@
     "toggle_theme": "Dark / light theme"
   },
   "dashboard": {
-    "coming_soon": "Coming soon"
+    "coming_soon": "Coming soon",
+    "empty_title": "Empty library",
+    "empty_desc": "Run your first scan to populate your library.",
+    "activity_title": "Recent activity",
+    "no_scans": "No scan recorded",
+    "no_recos": "No recommendations — enable recommendations in settings.",
+    "kpi": {
+      "media": "Items",
+      "storage": "Storage",
+      "avg_score": "Avg score",
+      "last_scan": "Last scan",
+      "no_media": "No items",
+      "movies": "movies",
+      "series": "series",
+      "avg_size": "MB avg per item",
+      "scored_count": "evaluated",
+      "no_scan": "No scan"
+    },
+    "recos": {
+      "total": "Total",
+      "high": "High priority",
+      "quality": "Quality",
+      "space": "Space",
+      "langs": "Languages"
+    }
   },
   "history": {
     "coming_soon": "Coming soon",

@@ -559,7 +559,31 @@
     "toggle_theme": "Thème sombre / clair"
   },
   "dashboard": {
-    "coming_soon": "En préparation"
+    "coming_soon": "En préparation",
+    "empty_title": "Bibliothèque vide",
+    "empty_desc": "Lancez un premier scan pour remplir votre bibliothèque.",
+    "activity_title": "Activité récente",
+    "no_scans": "Aucun scan enregistré",
+    "no_recos": "Aucune recommandation — activez les recommandations dans les paramètres.",
+    "kpi": {
+      "media": "Médias",
+      "storage": "Stockage",
+      "avg_score": "Score moyen",
+      "last_scan": "Dernier scan",
+      "no_media": "Aucun média",
+      "movies": "films",
+      "series": "séries",
+      "avg_size": "Mo / média en moy.",
+      "scored_count": "évalués",
+      "no_scan": "Aucun scan"
+    },
+    "recos": {
+      "total": "Total",
+      "high": "Haute priorité",
+      "quality": "Qualité",
+      "space": "Espace",
+      "langs": "Langues"
+    }
   },
   "history": {
     "coming_soon": "En préparation",
