@@ -2674,12 +2674,12 @@ let allItems=[], categories=[], groups=[];
 
   function buildHistoryHTML(items) {
     const PHASES = [
-      { key: 'phase1',     label: 'Filesystem + NFO' },
+      { key: 'phase1',     label: t('history.phase.phase1') },
       { key: 'phase2',     label: 'Seerr' },
-      { key: 'phase3',     label: 'Scoring' },
-      { key: 'phase4',     label: 'Inventaire' },
-      { key: 'phase5',     label: 'Recommandations' },
-      { key: 'score_only', label: 'Recalcul score' },
+      { key: 'phase3',     label: t('history.phase.phase3') },
+      { key: 'phase4',     label: t('history.phase.phase4') },
+      { key: 'phase5',     label: t('nav.recommendations') },
+      { key: 'score_only', label: t('history.phase.score_only') },
     ];
 
     function fmtHistDate(iso) {
@@ -2701,19 +2701,19 @@ let allItems=[], categories=[], groups=[];
       return item.error ? 'warn' : 'ok';
     }
     function triggerLabel(raw) {
-      return {cron:'Cron',manual:'Manuel',startup:'Démarrage',save_settings:'Paramètres',api:'API'}[raw] || raw || '—';
+      return {cron:'Cron',manual:t('common.trigger.manual'),startup:t('common.trigger.startup'),save_settings:t('common.trigger.save_settings'),api:'API'}[raw] || raw || '—';
     }
 
     if (!items.length) {
       return '<div class="tab-placeholder">'
-           + '<div class="tab-placeholder-title">🕐 Historique des scans</div>'
-           + '<div class="tab-placeholder-desc">Aucun scan enregistré — lancez un premier scan.</div>'
+           + '<div class="tab-placeholder-title">' + t('history.empty_title') + '</div>'
+           + '<div class="tab-placeholder-desc">' + t('history.empty_desc') + '</div>'
            + '</div>';
     }
 
     const rows = items.slice(0, 50).map(item => {
       const st = histStatus(item);
-      const stLabel = {ok:'OK',warn:'Avert.',danger:'Erreur'}[st];
+      const stLabel = {ok:'OK',warn:t('common.scan_status.warn'),danger:t('common.scan_status.danger')}[st];
       const trig = triggerLabel(item.trigger_type);
       const dur = fmtHistDur(item.total_duration_sec);
       const date = fmtHistDate(item.started_at);
@@ -2734,16 +2734,16 @@ let allItems=[], categories=[], groups=[];
       }).join('');
 
       const summaryHTML = '<div style="font-size:12px;display:flex;flex-direction:column;gap:6px">'
-        + '<div style="display:flex;justify-content:space-between"><span style="color:var(--muted)">Déclencheur</span><span>' + trig + '</span></div>'
+        + '<div style="display:flex;justify-content:space-between"><span style="color:var(--muted)">' + t('history.col.trigger') + '</span><span>' + trig + '</span></div>'
         + '<div style="display:flex;justify-content:space-between"><span style="color:var(--muted)">Date</span><span>' + date + '</span></div>'
-        + '<div style="display:flex;justify-content:space-between"><span style="color:var(--muted)">Durée</span><span>' + dur + '</span></div>'
+        + '<div style="display:flex;justify-content:space-between"><span style="color:var(--muted)">' + t('history.col.duration') + '</span><span>' + dur + '</span></div>'
         + (item.error ? '<div style="color:var(--color-danger);font-size:11px;margin-top:4px">' + item.error + '</div>' : '')
         + '</div>';
 
       const detailRow = '<tr class="scan-detail-row" data-scan-detail-id="' + item.id + '" style="display:none">'
         + '<td colspan="6"><div class="scan-detail"><div class="scan-detail-grid">'
-        + '<div><div style="font-weight:600;font-size:12px;margin-bottom:8px">Étapes (' + activePhases.length + ')</div>' + stepsHTML + '</div>'
-        + '<div><div style="font-weight:600;font-size:12px;margin-bottom:8px">Résumé</div>' + summaryHTML + '</div>'
+        + '<div><div style="font-weight:600;font-size:12px;margin-bottom:8px">' + t('history.detail.steps') + ' (' + activePhases.length + ')</div>' + stepsHTML + '</div>'
+        + '<div><div style="font-weight:600;font-size:12px;margin-bottom:8px">' + t('history.detail.summary') + '</div>' + summaryHTML + '</div>'
         + '</div></div></td></tr>';
 
       return '<tr class="expandable" data-scan-id="' + item.id + '">'
@@ -2760,7 +2760,7 @@ let allItems=[], categories=[], groups=[];
     return '<div style="padding:var(--space-3)">'
       + '<div style="margin-bottom:var(--space-3);font-size:14px;font-weight:600">' + t('nav.history') + ' <span style="color:var(--muted);font-weight:400;font-size:12px">(' + items.length + ')</span></div>'
       + '<div style="overflow-x:auto"><table class="scan-tbl"><thead><tr>'
-      + '<th>#</th><th>Date</th><th>Déclencheur</th><th>Statut</th><th>Durée</th><th></th>'
+      + '<th>#</th><th>Date</th><th>' + t('history.col.trigger') + '</th><th>' + t('history.col.status') + '</th><th>' + t('history.col.duration') + '</th><th></th>'
       + '</tr></thead><tbody>' + rows + '</tbody></table></div>'
       + '</div>';
   }

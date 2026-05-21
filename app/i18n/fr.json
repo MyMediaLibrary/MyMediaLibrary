@@ -533,7 +533,16 @@
     "cancel": "Annuler",
     "loading": "Chargement...",
     "error": "Erreur",
-    "elements": "{n} éléments"
+    "elements": "{n} éléments",
+    "trigger": {
+      "manual": "Manuel",
+      "startup": "Démarrage",
+      "save_settings": "Paramètres"
+    },
+    "scan_status": {
+      "warn": "Avert.",
+      "danger": "Erreur"
+    }
   },
   "mobile": {
     "actions_menu": "Menu actions",
@@ -553,7 +562,24 @@
     "coming_soon": "En préparation"
   },
   "history": {
-    "coming_soon": "En préparation"
+    "coming_soon": "En préparation",
+    "empty_title": "🕐 Historique des scans",
+    "empty_desc": "Aucun scan enregistré — lancez un premier scan.",
+    "col": {
+      "trigger": "Déclencheur",
+      "status": "Statut",
+      "duration": "Durée"
+    },
+    "phase": {
+      "phase1": "Filesystem + NFO",
+      "phase3": "Scoring",
+      "phase4": "Inventaire",
+      "score_only": "Recalcul score"
+    },
+    "detail": {
+      "steps": "Étapes",
+      "summary": "Résumé"
+    }
   },
   "table": {
     "title": "Titre",
