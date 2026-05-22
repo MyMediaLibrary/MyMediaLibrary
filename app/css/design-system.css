@@ -514,6 +514,8 @@ body {
 .kpi-block .kpi-label { font-size: 11px; color: var(--muted); margin-bottom: 4px; text-transform: uppercase; letter-spacing: .04em }
 .kpi-block .kpi-value { font-size: 22px; font-weight: 700; font-family: var(--font-mono); color: var(--text) }
 .kpi-block .kpi-foot  { font-size: 11px; color: var(--muted); margin-top: 4px }
+/* Phase II.4.1 — accent on primary KPI (Médias) without JS class change */
+.dashboard-kpis .kpi-block:first-child .kpi-value { color: var(--accent) }
 
 /* Cards grid — 3-col */
 .dashboard-grid {
