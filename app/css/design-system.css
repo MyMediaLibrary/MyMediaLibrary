@@ -360,8 +360,8 @@ body {
 /* Onglets — active state cohérent avec topbar (C4) */
 .stab.active { background: var(--accent-08) }
 
-/* Inputs — border douce */
-.settings-input { border-color: var(--border-soft) }
+/* Inputs — border douce + fond card + radius token */
+.settings-input { border-color: var(--border-soft); background: var(--card); border-radius: var(--r-sm) }
 
 /* Collapsibles — border douce */
 .settings-collapsible { border-color: var(--border-soft) }
