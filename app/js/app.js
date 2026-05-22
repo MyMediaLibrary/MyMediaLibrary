@@ -2847,8 +2847,12 @@ let allItems=[], categories=[], groups=[];
       + '</div>';
 
     // ── Empty state ──────────────────────────────────────
+    const pageHeadHTML = '<div class="page-head"><div>'
+      + '<h2>' + t('nav.dashboard') + '</h2>'
+      + '<div class="page-sub">' + t('dashboard.activity_title') + '</div>'
+      + '</div></div>';
     if (totalItems === 0) {
-      return '<div style="padding:var(--space-3)">' + kpisHTML
+      return '<div style="padding:var(--space-3)">' + pageHeadHTML + kpisHTML
         + '<div class="tab-placeholder"><div class="tab-placeholder-title">' + t('dashboard.empty_title') + '</div>'
         + '<div class="tab-placeholder-desc">' + t('dashboard.empty_desc') + '</div></div>'
         + '</div>';
@@ -2869,7 +2873,7 @@ let allItems=[], categories=[], groups=[];
       : '<div style="color:var(--muted);font-size:12px;padding:8px 0">' + t('dashboard.no_scans') + '</div>';
 
     const activityCard = '<div class="stats-block" style="padding:var(--space-3)">'
-      + '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">'
+      + '<div class="spread" style="margin-bottom:10px">'
       + '<span style="font-weight:600;font-size:13px">' + t('dashboard.activity_title') + '</span>'
       + '<button class="dash-link-btn" data-tab="history">Voir tout</button>'
       + '</div>'
@@ -2880,7 +2884,7 @@ let allItems=[], categories=[], groups=[];
     let recoCard;
     if (!recos || !recos.items || !recos.items.length) {
       recoCard = '<div class="stats-block" style="padding:var(--space-3)">'
-        + '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">'
+        + '<div class="spread" style="margin-bottom:10px">'
         + '<span style="font-weight:600;font-size:13px">' + t('nav.recommendations') + '</span>'
         + '<button class="dash-link-btn" data-tab="recommendations">Voir tout</button>'
         + '</div>'
@@ -2905,7 +2909,7 @@ let allItems=[], categories=[], groups=[];
         + '</div>'
       ).join('');
       recoCard = '<div class="stats-block" style="padding:var(--space-3)">'
-        + '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">'
+        + '<div class="spread" style="margin-bottom:10px">'
         + '<span style="font-weight:600;font-size:13px">' + t('nav.recommendations') + ' <span style="color:var(--muted);font-weight:400">' + ri.length + '</span></span>'
         + '<button class="dash-link-btn" data-tab="recommendations">Voir tout</button>'
         + '</div>'
@@ -2915,6 +2919,7 @@ let allItems=[], categories=[], groups=[];
 
     // ── Assemble ──────────────────────────────────────────
     return '<div style="padding:var(--space-3)">'
+      + pageHeadHTML
       + kpisHTML
       + '<div class="dashboard-grid">'
       + activityCard
