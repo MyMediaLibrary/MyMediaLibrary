@@ -847,13 +847,14 @@ body {
 }
 .rec-filter-btn { border-radius: var(--r-sm) }
 
-/* Tableau : radius cohérent + séparateurs doux */
+/* Tableau : radius cohérent + séparateurs doux + hover row */
 .rec-table-wrap {
   border-color:  var(--border-soft);
   border-radius: var(--r-lg);
 }
-.rec-table th { border-bottom-color: var(--border-soft) }
+.rec-table th { background: var(--card); border-bottom-color: var(--border-soft) }
 .rec-table td { border-bottom-color: var(--border-soft) }
+.rec-table tr:hover td { background: var(--hover, var(--card-h)) }
 
 /* ── H2.3  Settings — collapsibles radius ────────────────────────────────── */
 /* 10px → r-lg (14px) : cohérence avec les autres cards */
