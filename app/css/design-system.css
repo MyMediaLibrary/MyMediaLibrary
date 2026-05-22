@@ -277,8 +277,8 @@ body {
 /* Score filter panel — cohérence radius */
 .score-filter-panel        { border-radius: var(--r-lg); border-color: var(--border-soft) }
 
-/* Collapsible trigger — border douce */
-.filters-collapsible-trigger { border-color: var(--border-soft) }
+/* Collapsible trigger — border douce + radius token (cohérence avec settings-collapsible) */
+.filters-collapsible-trigger { border-color: var(--border-soft); border-radius: var(--r-lg) }
 
 /* Mode exclude — token sémantique à la place de #ff7b7b hardcodé */
 .filter-mode-toggle.is-exclude { border-color: var(--color-danger); color: var(--color-danger) }
@@ -728,6 +728,7 @@ body {
   border-color:  var(--border-soft);
   border-radius: var(--r-lg);
 }
+.rec-filter-btn { border-radius: var(--r-sm) }
 
 /* Tableau : radius cohérent + séparateurs doux */
 .rec-table-wrap {
