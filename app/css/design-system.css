@@ -964,8 +964,6 @@ body {
 
 
 /* ── Phase I.5 — Library media-card (poster-first vertical layout) ─────── */
-/* CSS dormant : aucun élément HTML n'utilise .media-card encore (avant I5.2).
-   Les règles .tl-card existantes restent intactes — aucune régression. */
 
 /* Grid override — colonnes plus étroites pour cards verticales */
 #library:not(.table-view) {
