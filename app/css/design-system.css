@@ -239,6 +239,21 @@ body {
 .media-table thead tr { border-bottom-color: var(--border-soft) }
 .media-table tbody tr { border-bottom-color: var(--border-soft) }
 
+/* ── H3.2  Table view polish ─────────────────────────────────────────────── */
+/* thead border 2px → 1px soft */
+.media-table thead tr  { border-bottom-width: 1px }
+/* tighter padding */
+.media-table th        { padding: 9px 14px }
+.media-table td        { padding: 8px 14px }
+/* poster image radius */
+.media-table td.col-poster img { border-radius: var(--r-sm) }
+/* cat badge — border-soft + r-sm */
+.cat-badge   { border-radius: var(--r-sm); border: 1px solid var(--border-soft) }
+/* table provider logos */
+.tbl-provider { border-radius: var(--r-sm); background: var(--card) }
+/* codec badge — softer surface */
+.badge-codec  { border-color: var(--border-soft); background: var(--card) }
+
 
 /* ── FILTERS ─────────────────────────────────────────────────────────── */
 
