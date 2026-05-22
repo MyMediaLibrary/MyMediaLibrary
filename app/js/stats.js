@@ -636,7 +636,7 @@
 
   function renderGenresBlock(genreData) {
     if (!genreData.hasData) return '';
-    const colorFn = (key, idx) => key === STATS_GENRE_OTHERS_KEY ? 'var(--muted-2)' : getDep('PALETTE')[idx % getDep('PALETTE').length];
+    const colorFn = (key, idx) => key === STATS_GENRE_OTHERS_KEY ? 'var(--muted-2)' : CHART_TOKENS[idx % CHART_TOKENS.length];
     const valueFormatter = (value) => String(Math.round(value));
     return '<div class="stats-block">'
       +'<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--border)">'
@@ -772,7 +772,7 @@
 
   function makeFolderImpactBars(title, entries) {
     if (!entries.length) return '';
-    const colorFn = (key, index) => getDep('PALETTE')[index % getDep('PALETTE').length];
+    const colorFn = (key, index) => CHART_TOKENS[index % CHART_TOKENS.length];
     const body = '<div class="hbar-list">'
       + entries.map(([folder, info], index) => {
         const pct = Number(info.percent) || 0;
