@@ -271,13 +271,29 @@ body {
 
 /* ── CARDS ───────────────────────────────────────────────────────────── */
 
-/* Grid cards — radius 14px + ombre subtile (mockup Claude Design) */
+/* Generic panel card — now the authoritative definition (app.css legacy removed in II.3.0) */
 .card {
+  background:    var(--surface);
+  border:        1px solid var(--border-soft);
   border-radius: var(--r-lg);
-  border-color: var(--border-soft);
-  box-shadow: var(--shadow);
+  padding:       18px;
+  position:      relative;
+  box-shadow:    var(--shadow);
 }
 .card:hover { box-shadow: var(--shadow-lg) }
+
+/* Card sub-components */
+.card-head {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 14px; gap: 12px;
+}
+.card-title {
+  font-size: 12px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted);
+}
+.card-title-lg {
+  font-size: 15px; font-weight: 600; letter-spacing: -0.005em; color: var(--text);
+}
 
 /* Timeline cards — cohérence avec grid */
 .tl-card {
