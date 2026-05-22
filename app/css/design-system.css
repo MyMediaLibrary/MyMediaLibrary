@@ -666,6 +666,13 @@ body {
   font-size:     11px;
 }
 
+/* ── H6.3  Shadow tokenization ───────────────────────────────────────────── */
+/* Synopsis tooltip — remplace 0 8px 24px rgba(0,0,0,.4) */
+.plot-tooltip { box-shadow: var(--shadow-lg) }
+/* Recommandation priority badge — remplace 0 1px 2px rgba(0,0,0,.16) */
+.rec-priority { box-shadow: var(--shadow-sm) }
+
+
 /* ── QA FIXES ────────────────────────────────────────────────────────── */
 
 /* Scan log panel — border douce (oubli C11, cohérence avec tous les autres panels) */
