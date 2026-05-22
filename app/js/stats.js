@@ -636,7 +636,7 @@
 
   function renderGenresBlock(genreData) {
     if (!genreData.hasData) return '';
-    const colorFn = (key, idx) => key === STATS_GENRE_OTHERS_KEY ? '#64748b' : getDep('PALETTE')[idx % getDep('PALETTE').length];
+    const colorFn = (key, idx) => key === STATS_GENRE_OTHERS_KEY ? 'var(--muted-2)' : getDep('PALETTE')[idx % getDep('PALETTE').length];
     const valueFormatter = (value) => String(Math.round(value));
     return '<div class="stats-block">'
       +'<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--border)">'
@@ -690,9 +690,9 @@
     const countVals = curveKeys.map(k => (byK[k]||{count:0}).count);
     const sizeVals  = curveKeys.map(k => (byK[k]||{size:0}).size);
     return '<div class="curve-label">'+getDep('t')('stats.items_added')+'</div>'
-      +makeCurve(curveKeys, countVals, '#3b82f6', 'gradCount', v=>String(Math.round(v)), c=>String(c))
+      +makeCurve(curveKeys, countVals, 'var(--chart-1)', 'gradCount', v=>String(Math.round(v)), c=>String(c))
       +'<div class="curve-label" style="margin-top:20px">'+getDep('t')('stats.size_added')+'</div>'
-      +makeCurve(curveKeys, sizeVals, '#ef4444', 'gradSize', getDep('fmtSize'), getDep('fmtSize'));
+      +makeCurve(curveKeys, sizeVals, 'var(--chart-3)', 'gradSize', getDep('fmtSize'), getDep('fmtSize'));
   }
 
   function recommendationStatsEnabled() {
@@ -704,7 +704,7 @@
     if (priority === 'high') return 'var(--priority-high-bg)';
     if (priority === 'medium') return 'var(--priority-medium-bg)';
     if (priority === 'low') return 'var(--priority-low-bg)';
-    return '#64748b';
+    return 'var(--muted-2)';
   }
 
   function recommendationTypeColor(type, idx) {
@@ -713,7 +713,7 @@
       space: '#16a34a',
       languages: '#0ea5e9',
       series: '#f97316',
-      data: '#64748b',
+      data: 'var(--muted-2)',
     };
     return colors[type] || getDep('PALETTE')[idx % getDep('PALETTE').length];
   }
@@ -1009,11 +1009,11 @@
     const codecColorFn        = (k,idx) => C.COLORS.CODEC[idx%C.COLORS.CODEC.length];
     const audioCodecColorFn   = (k,idx) => C.COLORS.AUDIO_CODEC[idx%C.COLORS.AUDIO_CODEC.length];
     const audioLangColorFn    = (k,idx) => C.COLORS.AUDIO_LANG[idx%C.COLORS.AUDIO_LANG.length];
-    const audioChannelsColorFn = (k,idx) => k === window.MMLConstants.PROVIDER_NONE_KEY ? '#64748b' : getDep('PALETTE')[idx%getDep('PALETTE').length];
-    const resColorFn          = (k)     => k === window.MMLConstants.PROVIDER_NONE_KEY ? '#64748b' : (C.COLORS.RESOLUTION[k] || '#888');
+    const audioChannelsColorFn = (k,idx) => k === window.MMLConstants.PROVIDER_NONE_KEY ? 'var(--muted-2)' : getDep('PALETTE')[idx%getDep('PALETTE').length];
+    const resColorFn          = (k)     => k === window.MMLConstants.PROVIDER_NONE_KEY ? 'var(--muted-2)' : (C.COLORS.RESOLUTION[k] || 'var(--muted-2)');
     const provColors          = C.COLORS.PROVIDER;
     const noProviderKey       = window.MMLConstants.PROVIDER_NONE_KEY;
-    const provColorFnWithNone = (k,i)  => k===noProviderKey ? '#555577' : provColors[i%provColors.length];
+    const provColorFnWithNone = (k,i)  => k===noProviderKey ? 'var(--muted-2)' : provColors[i%provColors.length];
 
     // ── Provider entries with size ───────────────────────────
     const { entries: provEntries, bySize: byProvSize, noneCount, noneSize, referenceCount: provReferenceCount, referenceSize: provReferenceSize } = data.providers;
