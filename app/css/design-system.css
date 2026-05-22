@@ -626,3 +626,66 @@ body {
 .scan-status-dot.error   { background: var(--color-danger) }
 .scan-log-body .log-ok   { color: var(--color-ok) }
 .scan-log-body .log-err  { color: var(--color-danger) }
+
+
+/* =========================
+   H2 — SURFACES & SHELL
+   ========================= */
+
+/* ── H2.1  Dashboard "Voir tout" — style de lien secondaire ─────────────── */
+.dash-link-btn {
+  background:     transparent;
+  border:         none;
+  color:          var(--accent);
+  font-family:    var(--font-display);
+  font-size:      11px;
+  font-weight:    600;
+  letter-spacing: .02em;
+  cursor:         pointer;
+  padding:        3px 8px;
+  border-radius:  var(--r-sm);
+  transition:     background .15s ease, color .15s ease;
+  white-space:    nowrap;
+  flex-shrink:    0;
+}
+.dash-link-btn:hover { background: var(--accent-08) }
+
+/* ── H2.2  Recommendations — KPI cards, filter groups, table ─────────────── */
+/* KPI cards : cohérence avec dashboard-kpis (card bg + border-soft + shadow) */
+.rec-kpi {
+  background:    var(--card);
+  border-color:  var(--border-soft);
+  border-radius: var(--r-lg);
+  box-shadow:    var(--shadow);
+}
+.rec-kpi-value { font-family: var(--font-mono) }  /* valeurs numériques → mono */
+.rec-kpis      { gap: var(--space-3) }             /* 10px → 12px */
+
+/* Filter groups : card surface au lieu de surface (profondeur +1) */
+.rec-filter-group {
+  background:    var(--card);
+  border-color:  var(--border-soft);
+  border-radius: var(--r-lg);
+}
+
+/* Tableau : radius cohérent + séparateurs doux */
+.rec-table-wrap {
+  border-color:  var(--border-soft);
+  border-radius: var(--r-lg);
+}
+.rec-table th { border-bottom-color: var(--border-soft) }
+.rec-table td { border-bottom-color: var(--border-soft) }
+
+/* ── H2.3  Settings — collapsibles radius ────────────────────────────────── */
+/* 10px → r-lg (14px) : cohérence avec les autres cards */
+.settings-collapsible { border-radius: var(--r-lg) }
+
+/* ── H2.4  Filter rail — bouton reset border douce ──────────────────────── */
+.filter-reset-btn { border-color: var(--border-soft) }
+
+/* ── H2.5  Scan log panel — shadow tokenisée + radius ───────────────────── */
+/* 12px → r-lg (14px), rgba hardcodé → shadow-xl */
+.scan-log-panel {
+  border-radius: var(--r-lg);
+  box-shadow:    var(--shadow-xl);
+}
