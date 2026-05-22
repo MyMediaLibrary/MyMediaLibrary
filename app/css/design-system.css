@@ -1112,7 +1112,10 @@ body {
   .page-head { flex-direction: column; align-items: flex-start; gap: 10px }
   .page-head .actions { width: 100% }
 }
-/* dashboard-kpis: 4-col → 2-col on tablet */
+/* dashboard-kpis: 4-col → 2-col on tablet, 1-col on portrait phone */
 @media (max-width: 768px) {
   .dashboard-kpis { grid-template-columns: repeat(2, 1fr) }
+}
+@media (max-width: 480px) {
+  .dashboard-kpis { grid-template-columns: 1fr }
 }
