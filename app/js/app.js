@@ -2910,7 +2910,7 @@ let allItems=[], categories=[], groups=[];
       ).join('');
       recoCard = '<div class="card">'
         + '<div class="card-head">'
-        + '<span class="card-title-lg">' + t('nav.recommendations') + ' <span style="color:var(--muted);font-weight:400">' + ri.length + '</span></span>'
+        + '<span class="card-title-lg">' + t('nav.recommendations') + ' <span class="muted" style="font-weight:400">' + ri.length + '</span></span>'
         + '<button class="dash-link-btn" data-tab="recommendations">Voir tout</button>'
         + '</div>'
         + rows2
