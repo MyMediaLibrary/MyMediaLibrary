@@ -547,7 +547,7 @@
     .filter-mode-toggle{background:var(--bg);border:1px solid var(--border);border-radius:999px;color:var(--muted);font-family:var(--font-body);font-size:11px;padding:2px 9px;cursor:pointer;outline:none;transition:all var(--transition)}
     .filter-mode-toggle:hover{border-color:var(--accent);color:var(--text)}
     .filter-mode-toggle.is-include{border-color:var(--accent-40)}
-    .filter-mode-toggle.is-exclude{border-color:#ff7b7b;color:#ffb0b0}
+    .filter-mode-toggle.is-exclude{border-color:var(--color-danger);color:var(--color-danger)}
 
     .filter-reset-btn{width:100%;display:flex;align-items:center;justify-content:center;gap:6px;
       border:1px solid var(--border);background:var(--bg);color:var(--text);border-radius:10px;
@@ -777,8 +777,8 @@
       display:flex;align-items:center;gap:var(--space-2)}
     .scan-status-dot{width:8px;height:8px;border-radius:50%;background:var(--muted);flex-shrink:0}
     .scan-status-dot.running{background:#f7b731;animation:pulse .8s ease-in-out infinite alternate}
-    .scan-status-dot.done{background:#34d399}
-    .scan-status-dot.error{background:#ff6a6a}
+    .scan-status-dot.done{background:var(--color-ok)}
+    .scan-status-dot.error{background:var(--color-danger)}
     @keyframes pulse{from{opacity:.4}to{opacity:1}}
     .scan-log-close{background:none;border:none;color:var(--muted);cursor:pointer;
       font-size:16px;padding:2px 6px;border-radius:4px;line-height:1}
@@ -789,8 +789,8 @@
     .scan-ts-link{cursor:pointer;text-decoration:underline dotted;text-underline-offset:2px}
     .scan-ts-link:hover{color:var(--accent)}
     .scan-log-body .log-line{color:var(--text)}
-    .scan-log-body .log-err{color:#ff6a6a}
-    .scan-log-body .log-ok{color:#34d399}
+    .scan-log-body .log-err{color:var(--color-danger)}
+    .scan-log-body .log-ok{color:var(--color-ok)}
     /* Settings tabs */
     .stab{background:none;border:none;padding:10px 14px;font-size:12px;font-weight:600;font-family:var(--font-display);cursor:pointer;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px;transition:color .2s}
     .stab.active{color:var(--accent);border-bottom-color:var(--accent)}
