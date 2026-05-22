@@ -3151,6 +3151,7 @@ let allItems=[], categories=[], groups=[];
     // Sub-meta: year · category · seasons/ep · size · absent indicator
     const subParts = [];
     if (item.year) subParts.push('<span>'+escH(String(item.year))+'</span>');
+    if (item.group) subParts.push('<span class="tl-cat">'+escH(item.group)+'</span>');
     subParts.push('<span>'+escH(item.category)+'</span>');
     if (item.type==='tv' && item.season_count) subParts.push('<span>'+item.season_count+'S</span>');
     if (item.type==='tv' && item.episode_count) subParts.push('<span>'+item.episode_count+'ep</span>');
