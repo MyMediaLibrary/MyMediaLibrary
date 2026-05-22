@@ -646,14 +646,18 @@ body {
   box-shadow: 0 4px 12px color-mix(in oklch, var(--accent) 30%, transparent);
   user-select: none;
 }
-/* Brand name : texte, caché en mode mini */
+/* Brand copy : empile name + sub verticalement, caché en mini */
+.brand-copy {
+  display: flex; flex-direction: column;
+  min-width: 0; flex: 1;
+}
 .brand-name {
   font-weight: 600; font-size: 14.5px; letter-spacing: -0.01em;
   color: var(--text);
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  flex: 1; min-width: 0;
 }
-.sidebar.mini .brand-name { display: none }
+.sidebar.mini .brand-copy  { display: none }
+.sidebar.mini .brand-name  { display: none }   /* fallback si brand-copy absent */
 
 /* ── H1.1  Sidebar top — slightly more breathing room ───────────────────── */
 .sidebar-top { padding-bottom: 12px }
