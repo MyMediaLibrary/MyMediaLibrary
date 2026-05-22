@@ -720,7 +720,6 @@ body {
 }
 .stat-val   { font-family: var(--font-mono); font-size: 13px; line-height: 1.2 }
 .stat-label { font-size: 9px; letter-spacing: .06em }
-.stat.accent .stat-val { color: var(--accent) }   /* Phase II.1.3 — accent variant (dormant) */
 
 /* ── H1.2  Mini width — 68px (was 56px) ─────────────────────────────────── */
 :root { --sidebar-w: 68px }
@@ -1067,30 +1066,7 @@ body {
   }
 }
 
-/* ── Phase II.1.2 — Tech-block collapsible (dormant — no HTML uses these yet) */
-/* Source : tweaks-panel.jsx lignes 471–493 (technique collapsible pattern) */
-.tech-block {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-}
-.tech-head {
-  width: 100%;
-  display: flex; align-items: center; justify-content: space-between;
-  background: transparent; border: none;
-  color: var(--text); font-size: 12.5px; font-weight: 500;
-  padding: 10px 12px; cursor: pointer;
-  font-family: inherit;
-}
-.tech-head:hover { color: var(--text) }
-.tech-head svg { color: var(--muted) }
-.tech-body {
-  padding: 4px 10px 12px;
-  display: flex; flex-direction: column; gap: 10px;
-  border-top: 1px solid var(--border);
-}
-
-/* ── Phase II.1.1 — Segmented controls (dormant — no HTML uses these yet) ─── */
+/* ── Phase II.1.1 — Segmented controls ──────────────────────────────────── */
 /* Source : tweaks-panel.jsx lignes 288–317 (filter-seg / seg-pill pattern) */
 .filter-seg {
   display: flex; gap: 4px;
