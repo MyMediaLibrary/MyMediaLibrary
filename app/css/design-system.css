@@ -254,6 +254,10 @@ body {
 /* codec badge — softer surface */
 .badge-codec  { border-color: var(--border-soft); background: var(--card) }
 
+/* ── H3.3  Badge radius harmonization ───────────────────────────────────── */
+.res-badge { border-radius: var(--r-sm) }
+.badge     { border-radius: var(--r-sm) }
+
 
 /* ── FILTERS ─────────────────────────────────────────────────────────── */
 
