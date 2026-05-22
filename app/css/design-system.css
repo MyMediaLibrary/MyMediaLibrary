@@ -696,6 +696,7 @@ body {
 }
 .stat-val   { font-family: var(--font-mono); font-size: 13px; line-height: 1.2 }
 .stat-label { font-size: 9px; letter-spacing: .06em }
+.stat.accent .stat-val { color: var(--accent) }   /* Phase II.1.3 — accent variant (dormant) */
 
 /* ── H1.2  Mini width — 68px (was 56px) ─────────────────────────────────── */
 :root { --sidebar-w: 68px }
