@@ -258,6 +258,11 @@ body {
 .res-badge { border-radius: var(--r-sm) }
 .badge     { border-radius: var(--r-sm) }
 
+/* ── H3.4  Library container density & storage legend ────────────────────── */
+#library         { gap: 8px }
+.leg             { border-color: var(--border-soft) }
+.storage-segment { height: 6px; align-self: center }
+
 
 /* ── FILTERS ─────────────────────────────────────────────────────────── */
 
