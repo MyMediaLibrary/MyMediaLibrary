@@ -810,3 +810,71 @@ body {
   border-radius: var(--r-lg);
   box-shadow:    var(--shadow-xl);
 }
+
+
+/* ── Phase I.2 — Utility / Pill / Button / Page-head system ─────────────── */
+/* Source : tweaks-panel.jsx lignes 104–113, 602–630, 698–702 du mockup.
+   Classes absentes de app.css — aucune collision. .card* intentionnellement
+   exclu (collision library card app.css:414 — traité en I5). */
+
+/* Utilitaires typographiques et layout */
+.mono   { font-family: var(--font-mono); font-variant-numeric: tabular-nums }
+.text-2 { color: var(--text-2) }
+.muted  { color: var(--muted) }
+.row    { display: flex; align-items: center }
+.col    { display: flex; flex-direction: column }
+.gap-1  { gap: 4px }
+.gap-2  { gap: 8px }
+.gap-3  { gap: 12px }
+.gap-4  { gap: 16px }
+.gap-5  { gap: 20px }
+.gap-6  { gap: 24px }
+.spread { display: flex; align-items: center; justify-content: space-between }
+.divider{ height: 1px; background: var(--border); width: 100% }
+
+/* Pill badges (sémantiques : ok / warn / danger / accent).
+   histStatus() dans app.js génère déjà "pill ok", "pill warn", "pill danger"
+   sans CSS — ces règles les habillent immédiatement. */
+.pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11px; line-height: 1.4; font-weight: 500;
+  background: var(--panel-3, var(--card)); color: var(--text-2); border: 1px solid var(--border-soft);
+}
+.pill.accent  { background: var(--accent-soft); color: var(--accent); border-color: transparent }
+.pill.ok      { background: color-mix(in oklch, var(--ok)     16%, transparent); color: var(--ok);     border-color: transparent }
+.pill.warn    { background: color-mix(in oklch, var(--warn)   16%, transparent); color: var(--warn);   border-color: transparent }
+.pill.danger  { background: color-mix(in oklch, var(--danger) 16%, transparent); color: var(--danger); border-color: transparent }
+
+/* Button system */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 7px 14px;
+  border-radius: var(--r-sm);
+  font: inherit; font-weight: 500; font-size: 13px;
+  border: 1px solid var(--border);
+  background: var(--surface); color: var(--text);
+  cursor: pointer;
+  transition: background var(--transition), border-color var(--transition);
+}
+.btn:hover           { background: var(--hover, var(--card-h)); border-color: var(--border-strong, var(--border)) }
+.btn.ghost           { background: transparent; border-color: transparent; color: var(--text-2) }
+.btn.ghost:hover     { background: var(--hover, var(--card-h)); color: var(--text) }
+.btn.primary         { background: var(--accent); border-color: var(--accent); color: var(--on-accent, #fff) }
+.btn.primary:hover   { background: var(--accent-hover, var(--accent)); border-color: var(--accent-hover, var(--accent)) }
+.btn.small           { padding: 4px 10px; font-size: 12px }
+.btn.icon            { padding: 7px }
+.btn.icon svg        { width: 16px; height: 16px }
+
+/* Segmented btn-group */
+.btn-group           { display: inline-flex; background: var(--card); border: 1px solid var(--border); border-radius: 9px; padding: 3px; gap: 2px }
+.btn-group .seg      { padding: 5px 12px; border-radius: 6px; font-size: 12.5px; color: var(--text-2); cursor: pointer; font-weight: 500 }
+.btn-group .seg:hover{ color: var(--text) }
+.btn-group .seg.active{ background: var(--surface); color: var(--text); box-shadow: var(--shadow-sm) }
+
+/* Page header pattern */
+.page-head           { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 22px; gap: 16px; flex-wrap: wrap }
+.page-head h2        { font-size: 22px; margin: 0; letter-spacing: -0.02em; font-weight: 600 }
+.page-sub            { color: var(--muted); margin-top: 4px; font-size: 13px }
+.actions             { display: flex; gap: 8px }
