@@ -460,6 +460,11 @@ body {
 /* Warn callout — border gauche colorée */
 .settings-note--warn { border-left: 3px solid var(--warn); padding-left: 10px; margin-bottom: 10px }
 
+/* Folder table */
+.settings-tbl { width: 100%; border-collapse: collapse; font-size: 13px }
+.settings-tbl th { text-align: left; padding: 4px 8px; color: var(--muted); font-weight: 500 }
+.settings-tbl td { padding: 6px 8px }
+
 
 /* ── RESPONSIVE ──────────────────────────────────────────────────────── */
 

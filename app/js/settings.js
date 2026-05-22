@@ -1074,11 +1074,11 @@
       html += '<div class="settings-note settings-note--warn">'
         + '⚠ ' + t('settings.library.folder_unconfigured', {n: unknownCount, s: unknownCount>1?'s':''}) + '</div>';
     }
-    html += '<table style="width:100%;border-collapse:collapse;font-size:13px">'
+    html += '<table class="settings-tbl">'
       + '<thead><tr>'
-        + '<th style="text-align:left;padding:4px 8px;color:var(--muted);font-weight:500">'+t('settings.library.folder_col_name')+'</th>'
-        + '<th style="text-align:left;padding:4px 8px;color:var(--muted);font-weight:500">'+t('settings.library.folder_col_type')+'</th>'
-        + '<th style="text-align:left;padding:4px 8px;color:var(--muted);font-weight:500">'+t('settings.library.folder_col_enabled')+'</th>'
+        + '<th>'+t('settings.library.folder_col_name')+'</th>'
+        + '<th>'+t('settings.library.folder_col_type')+'</th>'
+        + '<th>'+t('settings.library.folder_col_enabled')+'</th>'
       + '</tr></thead><tbody>';
     folders.forEach((f, idx) => {
       const isMissing = !!f.missing;
@@ -1090,16 +1090,16 @@
         '<option value="'+v+'"'+(String(f.type)===v?' selected':'')+'>'+lbl+'</option>'
       ).join('');
       html += '<tr style="border-top:1px solid var(--border)'+(isMissing?';opacity:0.5':'')+'">'
-        + '<td style="padding:6px 8px;font-family:monospace;font-size:12px">'+escH(f.name)
+        + '<td class="mono" style="font-size:12px">'+escH(f.name)
           + (isMissing ? '<span style="display:inline;margin-left:6px;font-size:10px;color:var(--color-warn);font-style:italic">'+t('settings.library.missing')+'</span>' : '')
           + '</td>'
-        + '<td style="padding:6px 8px">'
+        + '<td>'
           + (isMissing
             ? '<span style="color:var(--muted);font-size:12px">'+(f.type==='movie'?t('settings.library.folder_types.movie'):f.type==='tv'?t('settings.library.folder_types.tv'):'—')+'</span>'
             : '<select class="settings-input" style="padding:3px 6px;font-size:12px" data-folder-idx="'+idx+'" data-folder-key="type">'
               + typeOpts + '</select>')
           + '</td>'
-        + '<td style="padding:6px 8px">'
+        + '<td>'
           + (!f.type || f.type === 'null' || isMissing
             ? '<span style="color:var(--muted);font-size:12px">—</span>'
             : '<label class="toggle-switch">'
