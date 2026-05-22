@@ -1179,14 +1179,14 @@
     let html = '';
     provs.forEach((prov) => {
       const checked = _provVisible(prov);
-      html += '<div class="settings-row" style="margin-bottom:6px">'
+      html += '<div class="settings-row settings-row--mb-sm">'
         + '<label class="settings-label">'+escH(prov)+'</label>'
         + '<label class="toggle-switch"><input type="checkbox" class="prov-visibility-toggle" data-prov="'+escH(prov)+'"'
         + (checked ? ' checked' : '') + '/><span class="toggle-switch-slider"></span></label>'
         + '</div>';
     });
     if (hasHidden) {
-      html += '<div class="settings-row" style="margin-bottom:6px;opacity:.85">'
+      html += '<div class="settings-row settings-row--mb-sm" style="opacity:.85">'
         + '<label class="settings-label">'+escH(t('stats.others'))+'</label>'
         + '<label class="toggle-switch"><input type="checkbox" checked disabled title="'+escH(t('stats.others'))+'"/>'
         + '<span class="toggle-switch-slider"></span></label>'
