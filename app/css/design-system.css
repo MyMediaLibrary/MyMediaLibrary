@@ -659,6 +659,30 @@ body {
 .sidebar.mini .brand-copy  { display: none }
 .sidebar.mini .brand-name  { display: none }   /* fallback si brand-copy absent */
 
+/* ── I3.2  Mini sidebar tooltips ────────────────────────────────────────── */
+/* Tooltip via ::after sur [data-tip] — visible uniquement en .sidebar.mini.
+   En sidebar expanded (.sidebar sans .mini), la règle :not(.mini) garantit
+   que le pseudo-élément ne s'affiche jamais. */
+.sidebar.mini .icon-btn[data-tip] { position: relative }
+.sidebar.mini .icon-btn[data-tip]::after {
+  content: attr(data-tip);
+  position: absolute;
+  left: calc(100% + 10px);
+  top: 50%; transform: translateY(-50%);
+  background: var(--panel-3, var(--card));
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 5px 9px;
+  border-radius: 6px;
+  font-size: 12px; font-weight: 500; white-space: nowrap;
+  opacity: 0; pointer-events: none;
+  transition: opacity .12s;
+  box-shadow: var(--shadow-lg);
+  z-index: 200;
+}
+.sidebar.mini .icon-btn[data-tip]:hover::after,
+.sidebar.mini .icon-btn[data-tip]:focus-visible::after { opacity: 1 }
+
 /* ── H1.1  Sidebar top — slightly more breathing room ───────────────────── */
 .sidebar-top { padding-bottom: 12px }
 
