@@ -319,7 +319,7 @@
           </button>
           <div class="settings-mobile-section-body is-collapsed">
           <div class="settings-group">
-            <div class="settings-row" settings-row--mb">
+            <div class="settings-row settings-row--mb">
               <label class="settings-label" data-i18n="settings.library.enable_movies">Afficher les Films</label>
               <label class="toggle-switch"><input type="checkbox" id="cfgEnableMovies"/><span class="toggle-switch-slider"></span></label>
             </div>
@@ -348,17 +348,17 @@
           </button>
           <div class="settings-mobile-section-body is-collapsed">
           <div class="settings-group">
-            <div class="settings-row" settings-row--mb">
+            <div class="settings-row settings-row--mb">
               <label class="settings-label" data-i18n="settings.system.synopsis">Synopsis au survol</label>
               <label class="toggle-switch"><input type="checkbox" id="cfgEnablePlot"/><span class="toggle-switch-slider"></span></label>
             </div>
             <div class="settings-note settings-note--mb" data-i18n="settings.system.synopsis_hint">Affiche le synopsis lors du survol d'une tuile</div>
-            <div class="settings-row" settings-row--mb">
+            <div class="settings-row settings-row--mb">
               <label class="settings-label" data-i18n="settings.system.media_probe_enabled">Analyse technique ffprobe</label>
               <label class="toggle-switch"><input type="checkbox" id="cfgMediaProbeEnabled"/><span class="toggle-switch-slider"></span></label>
             </div>
             <div class="settings-note settings-note--mb" data-i18n="settings.system.media_probe_enabled_hint">Enrichit la bibliothèque avec les données techniques extraites par ffprobe.</div>
-            <div class="settings-row" settings-row--mb">
+            <div class="settings-row settings-row--mb">
               <label class="settings-label" data-i18n="settings.system.enable_score">Activer le score de qualité</label>
               <label class="toggle-switch"><input type="checkbox" id="cfgEnableScore"/><span class="toggle-switch-slider"></span></label>
             </div>
@@ -398,7 +398,7 @@
           </button>
           <div class="settings-mobile-section-body is-collapsed">
           <div class="settings-group settings-subgroup">
-            <div class="settings-row" settings-row--mb">
+            <div class="settings-row settings-row--mb">
               <label class="settings-label" data-i18n="settings.connections.enable_seerr">Activer Seerr</label>
               <label class="toggle-switch"><input type="checkbox" id="cfgEnableSeerr"/><span class="toggle-switch-slider"></span></label>
             </div>
@@ -410,11 +410,11 @@
             </button>
             <div class="settings-collapsible-body is-collapsed" id="settingsSeerrBody">
               <div id="cfgSeerrFields">
-                <div class="settings-row" settings-row--mb">
+                <div class="settings-row settings-row--mb">
                   <label class="settings-label" data-i18n="settings.seerr.url">URL</label>
                   <input type="text" id="cfgSeerrUrl" class="settings-input" placeholder="http://seerr:5055"/>
                 </div>
-                <div class="settings-row" settings-row--mb">
+                <div class="settings-row settings-row--mb">
                   <label class="settings-label" data-i18n="settings.seerr.apikey">Clé API</label>
                   <input type="password" id="cfgSeerrKey" class="settings-input" placeholder="••••••••••••" autocomplete="off"/>
                 </div>
@@ -445,14 +445,14 @@
           </button>
           <div class="settings-mobile-section-body is-collapsed">
           <div class="settings-group">
-            <div class="settings-row" settings-row--mb">
+            <div class="settings-row settings-row--mb">
               <label class="settings-label" data-i18n="settings.system.language">Langue</label>
               <select id="cfgLanguage" class="settings-input">
                 <option value="fr" data-i18n="settings.system.language_option_fr">🇫🇷 Français</option>
                 <option value="en" data-i18n="settings.system.language_option_en">🇬🇧 English</option>
               </select>
             </div>
-            <div class="settings-row" settings-row--mb">
+            <div class="settings-row settings-row--mb">
               <label class="settings-label" data-i18n="settings.system.accent">Couleur d'accent</label>
               <div class="settings-color-wrap">
                 <input type="color" id="cfgAccentColor"/>
@@ -481,16 +481,16 @@
           </div>
           <div class="settings-group" id="cfgAuthBlock">
             <div class="settings-group-title" data-i18n="settings.auth.block_title">Authentification</div>
-            <div class="settings-row" settings-row--mb">
+            <div class="settings-row settings-row--mb">
               <label class="settings-label" data-i18n="settings.auth.enabled">Authentification par mot de passe</label>
               <label class="toggle-switch"><input type="checkbox" id="cfgAuthEnabled"/><span class="toggle-switch-slider"></span></label>
             </div>
             <div id="cfgAuthFields" style="display:none">
-              <div class="settings-row" settings-row--mb">
+              <div class="settings-row settings-row--mb">
                 <label class="settings-label" data-i18n="settings.auth.new_password">Nouveau mot de passe</label>
                 <input type="password" id="cfgAuthPassword" class="settings-input" autocomplete="new-password"/>
               </div>
-              <div class="settings-row" settings-row--mb">
+              <div class="settings-row settings-row--mb">
                 <label class="settings-label" data-i18n="settings.auth.confirm_password">Confirmation</label>
                 <input type="password" id="cfgAuthConfirm" class="settings-input" autocomplete="new-password"/>
               </div>
