@@ -224,7 +224,16 @@ body {
 .tl-card {
   border-radius: var(--r-lg);
   border-color: var(--border-soft);
+  box-shadow: var(--shadow);
 }
+.tl-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-1px) }
+
+/* ── H3.1  tl-card grid polish ───────────────────────────────────────────── */
+.tl-body    { padding: 12px 14px }
+.tl-title   { font-size: 15px }
+.tl-cat     { border-radius: var(--r-sm); border: 1px solid var(--border-soft) }
+.tl-poster  { background: var(--card) }
+.tl-provider { border-radius: var(--r-sm) }
 
 /* Table — séparateurs plus doux */
 .media-table thead tr { border-bottom-color: var(--border-soft) }
