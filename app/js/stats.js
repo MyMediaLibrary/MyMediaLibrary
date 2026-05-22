@@ -1005,11 +1005,17 @@
     window._buildCurveForPeriodGlobal   = (period) => buildCurveForPeriod(period, data.timeline);
 
     // ── Color helpers ────────────────────────────────────────
-    const categoryColorFn     = (k,idx) => getDep('PALETTE')[idx%getDep('PALETTE').length];
-    const codecColorFn        = (k,idx) => C.COLORS.CODEC[idx%C.COLORS.CODEC.length];
-    const audioCodecColorFn   = (k,idx) => C.COLORS.AUDIO_CODEC[idx%C.COLORS.AUDIO_CODEC.length];
-    const audioLangColorFn    = (k,idx) => C.COLORS.AUDIO_LANG[idx%C.COLORS.AUDIO_LANG.length];
-    const audioChannelsColorFn = (k,idx) => k === window.MMLConstants.PROVIDER_NONE_KEY ? 'var(--muted-2)' : getDep('PALETTE')[idx%getDep('PALETTE').length];
+    // CHART_TOKENS: theme-aware via CSS custom properties (Phase II.2.1).
+    // 7 entries — charts with >7 categories cycle back to token 1.
+    const CHART_TOKENS = [
+      'var(--chart-1)', 'var(--chart-2)', 'var(--chart-3)',
+      'var(--chart-4)', 'var(--chart-5)', 'var(--chart-6)', 'var(--chart-7)',
+    ];
+    const categoryColorFn     = (k,idx) => CHART_TOKENS[idx % CHART_TOKENS.length];
+    const codecColorFn        = (k,idx) => CHART_TOKENS[idx % CHART_TOKENS.length];
+    const audioCodecColorFn   = (k,idx) => CHART_TOKENS[idx % CHART_TOKENS.length];
+    const audioLangColorFn    = (k,idx) => CHART_TOKENS[idx % CHART_TOKENS.length];
+    const audioChannelsColorFn = (k,idx) => k === window.MMLConstants.PROVIDER_NONE_KEY ? 'var(--muted-2)' : CHART_TOKENS[idx % CHART_TOKENS.length];
     const resColorFn          = (k)     => k === window.MMLConstants.PROVIDER_NONE_KEY ? 'var(--muted-2)' : (C.COLORS.RESOLUTION[k] || 'var(--muted-2)');
     const provColors          = C.COLORS.PROVIDER;
     const noProviderKey       = window.MMLConstants.PROVIDER_NONE_KEY;
