@@ -323,6 +323,10 @@ body {
 .pie-leg-pct  { font-family: var(--font-mono) }
 .hbar-val     { font-family: var(--font-mono) }
 
+/* ── H4.3  Logo radius harmonization ────────────────────────────────────── */
+.prov-bar-logo { border-radius: var(--r-sm) }
+.cross-logo    { border-radius: var(--r-sm) }
+
 
 /* ── AUTH & ONBOARDING ──────────────────────────────────────────────── */
 
