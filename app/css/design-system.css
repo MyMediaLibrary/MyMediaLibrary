@@ -317,6 +317,12 @@ body {
 /* hbar-track — add subtle border on card background */
 .hbar-track       { border: 1px solid var(--border-soft) }
 
+/* ── H4.2  Numeric typography — mono font for all numeric values ─────────── */
+.stat-row-val { font-family: var(--font-mono) }
+.pie-leg-val  { font-family: var(--font-mono) }
+.pie-leg-pct  { font-family: var(--font-mono) }
+.hbar-val     { font-family: var(--font-mono) }
+
 
 /* ── AUTH & ONBOARDING ──────────────────────────────────────────────── */
 
