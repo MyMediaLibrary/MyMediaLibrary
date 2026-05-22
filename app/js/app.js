@@ -2779,7 +2779,10 @@ let allItems=[], categories=[], groups=[];
     }).join('');
 
     return '<div style="padding:var(--space-3)">'
-      + '<div style="margin-bottom:var(--space-3);font-size:14px;font-weight:600">' + t('nav.history') + ' <span style="color:var(--muted);font-weight:400;font-size:12px">(' + items.length + ')</span></div>'
+      + '<div class="page-head"><div>'
+      + '<h2>' + t('nav.history') + '</h2>'
+      + '<div class="page-sub">' + items.length + ' scans</div>'
+      + '</div></div>'
       + '<div style="overflow-x:auto"><table class="scan-tbl"><thead><tr>'
       + '<th>#</th><th>Date</th><th>' + t('history.col.trigger') + '</th><th>' + t('history.col.status') + '</th><th>' + t('history.col.duration') + '</th><th></th>'
       + '</tr></thead><tbody>' + rows + '</tbody></table></div>'
