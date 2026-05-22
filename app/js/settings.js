@@ -829,12 +829,12 @@
       ['digits', t('settings.auth.rule_digits')],
       ['special', t('settings.auth.rule_special')],
     ];
-    return '<div class="settings-note" style="display:flex;flex-direction:column;gap:4px;margin-top:2px">'
+    return '<div class="settings-note col gap-1" style="margin-top:2px">'
       + ruleRows.map(([key, label]) => {
         const ok = validation.rules[key] === true;
-        return '<div data-auth-rule="'+key+'" style="color:'+(ok ? 'var(--color-ok)' : 'var(--muted)')+'">'+(ok ? '✓ ' : '• ')+escH(label)+'</div>';
+        return '<div data-auth-rule="'+key+'"'+(ok ? ' class="is-ok"' : '')+'>'+(ok ? '✓ ' : '• ')+escH(label)+'</div>';
       }).join('')
-      + '<div data-auth-rule="confirmation" style="color:'+(validation.confirmationMatches ? 'var(--color-ok)' : 'var(--color-danger)')+'">'
+      + '<div data-auth-rule="confirmation"'+(validation.confirmationMatches ? ' class="is-ok"' : '')+'>'
       + (validation.confirmationMatches ? '✓ ' : '• ')+escH(t('settings.auth.rule_confirmation'))+'</div>'
       + '</div>';
   }

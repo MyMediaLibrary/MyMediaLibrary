@@ -465,6 +465,11 @@ body {
 .settings-tbl th { text-align: left; padding: 4px 8px; color: var(--muted); font-weight: 500 }
 .settings-tbl td { padding: 6px 8px }
 
+/* Auth password rule state colors */
+[data-auth-rule]                        { color: var(--muted) }
+[data-auth-rule].is-ok                  { color: var(--color-ok) }
+[data-auth-rule="confirmation"]:not(.is-ok) { color: var(--color-danger) }
+
 
 /* ── RESPONSIVE ──────────────────────────────────────────────────────── */
 
