@@ -1676,7 +1676,7 @@
         stepsEl.innerHTML = '';
       } else {
         stepsEl.innerHTML = flow.filter(step => step.progress).map(step =>
-          '<div style="width:40px;height:4px;border-radius:2px;background:'+(step.id===current.id?'var(--accent)':'var(--border)')+'"></div>'
+          '<div class="onb-bar" style="background:'+(step.id===current.id?'var(--accent)':'var(--border)')+'"></div>'
         ).join('');
       }
     }

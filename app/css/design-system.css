@@ -422,6 +422,9 @@ body {
 .onb-step-head  { margin-bottom: 16px }
 .onb-step-title { font-family: var(--font-display); font-weight: 700; font-size: 18px; margin-bottom: 4px }
 .onb-step-desc  { font-size: 13px; color: var(--muted) }
+
+/* Progress bar — dimensions fixes, couleur dynamique inline */
+.onb-bar { width: 40px; height: 4px; border-radius: 2px }
 #onbThemeToggle           { border-color: var(--border-soft) }
 #onbSkipBtn, #onbPrevBtn  { border-color: var(--border-soft); border-radius: var(--r-sm) }
 #onbNextBtn               { border-radius: var(--r-sm) }
