@@ -1071,7 +1071,7 @@
     const unknownCount = folders.filter(f => !f.missing && (f.type === null || f.type === undefined)).length;
     let html = '';
     if (unknownCount > 0) {
-      html += '<div class="settings-note" style="border-left:3px solid #f7b731;padding-left:10px;margin-bottom:10px">'
+      html += '<div class="settings-note settings-note--warn">'
         + '⚠ ' + t('settings.library.folder_unconfigured', {n: unknownCount, s: unknownCount>1?'s':''}) + '</div>';
     }
     html += '<table style="width:100%;border-collapse:collapse;font-size:13px">'
@@ -1763,7 +1763,7 @@
     }
     const unconfigured = folders.filter(f => !f.missing && !(f._onbType || f.type)).length;
     if (unconfigured > 0) {
-      html += '<div style="font-size:12px;color:#f7b731;margin-bottom:10px">'
+      html += '<div style="font-size:12px;color:var(--warn);margin-bottom:10px">'
         + '⚠ ' + t('onboarding.unconfigured', {n: unconfigured, s: unconfigured>1?'s':''}) + '</div>';
     }
     html += '<div style="display:flex;flex-direction:column;gap:6px;max-height:280px;overflow-y:auto;padding-right:2px">';

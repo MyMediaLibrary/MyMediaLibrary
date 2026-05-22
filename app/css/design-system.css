@@ -442,6 +442,9 @@ body {
 /* Collapsibles — border douce */
 .settings-collapsible { border-color: var(--border-soft) }
 
+/* Warn callout — border gauche colorée */
+.settings-note--warn { border-left: 3px solid var(--warn); padding-left: 10px; margin-bottom: 10px }
+
 
 /* ── RESPONSIVE ──────────────────────────────────────────────────────── */
 
