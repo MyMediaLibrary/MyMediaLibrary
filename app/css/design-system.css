@@ -297,8 +297,8 @@ body {
 /* Sparkline chart — cohérence radius + ombre */
 .chart-wrap { border-radius: var(--r-lg); border-color: var(--border-soft); box-shadow: var(--shadow) }
 
-/* Stat rows — border douce */
-.stat-row { border-color: var(--border-soft) }
+/* Stat rows — border douce + radius token */
+.stat-row { border-color: var(--border-soft); border-radius: var(--r-sm) }
 
 /* Pie switch — border douce */
 .pie-switch-btn { border-color: var(--border-soft) }
@@ -306,6 +306,16 @@ body {
 /* Cross table — séparateurs doux */
 .cross-table th { border-bottom-color: var(--border-soft) }
 .cross-table td { border-bottom-color: var(--border-soft) }
+
+/* ── H4.1  Stats surface tokens ──────────────────────────────────────────── */
+/* stats-block radius — tokenize hardcoded 14px */
+.stats-block { border-radius: var(--r-lg) }
+
+/* Bar tracks — soften backgrounds */
+.prov-bar-track   { background: var(--border-soft) }
+.quality-bar-track { background: var(--border-soft) }
+/* hbar-track — add subtle border on card background */
+.hbar-track       { border: 1px solid var(--border-soft) }
 
 
 /* ── AUTH & ONBOARDING ──────────────────────────────────────────────── */
