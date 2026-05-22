@@ -542,7 +542,7 @@ body {
 .sidebar.mini .scan-info          { display: none }
 
 /* ── H1.2  Mini layout — center all controls ─────────────────────────────── */
-.sidebar.mini .sidebar-bottom      { align-items: center }
+.sidebar.mini .sidebar-bottom      { display: flex; flex-direction: column; align-items: center }
 .sidebar.mini .sidebar-actions-row { flex-direction: column; align-items: center; gap: 6px }
 .sidebar.mini #sidebarToggle       { margin: 0 auto }
 
