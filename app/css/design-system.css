@@ -425,6 +425,13 @@ body {
 
 /* Progress bar — dimensions fixes, couleur dynamique inline */
 .onb-bar { width: 40px; height: 4px; border-radius: 2px }
+
+/* Skip button — état CTA primaire (seerr off ou auth off) */
+#onbSkipBtn.is-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent, #fff);
+}
 #onbThemeToggle           { border-color: var(--border-soft) }
 #onbSkipBtn, #onbPrevBtn  { border-color: var(--border-soft); border-radius: var(--r-sm) }
 #onbNextBtn               { border-radius: var(--r-sm) }

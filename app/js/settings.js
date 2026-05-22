@@ -1715,9 +1715,7 @@
       if (current.id === 'seerr') _updateOnbSkipStyle(skip);
       else if (current.id === 'auth') {
         const enabled = document.getElementById('onbAuthEnabled')?.checked ?? _onbAuth.enabled;
-        skip.style.background = enabled ? 'transparent' : 'var(--accent)';
-        skip.style.borderColor = enabled ? 'var(--border)' : 'var(--accent)';
-        skip.style.color = enabled ? 'var(--muted)' : '#fff';
+        skip.classList.toggle('is-primary', !enabled);
       }
     }
   }
@@ -1812,17 +1810,8 @@
   function _updateOnbSkipStyle(btn) {
     if (!btn) return;
     const enabled = document.getElementById('onbJsrEnabled')?.checked ?? _onbJsr.enabled;
-    if (enabled) {
-      // Seerr on → Skip grayed (but clickable)
-      btn.style.background  = 'transparent';
-      btn.style.borderColor = 'var(--border)';
-      btn.style.color       = 'var(--muted)';
-    } else {
-      // Seerr off → Skip highlighted (violet)
-      btn.style.background  = 'var(--accent)';
-      btn.style.borderColor = 'var(--accent)';
-      btn.style.color       = '#fff';
-    }
+    // Seerr on → Skip grayed; Seerr off → Skip highlighted as primary CTA
+    btn.classList.toggle('is-primary', !enabled);
   }
 
   function _onbJsrToggle() {
@@ -1978,11 +1967,7 @@
       if (el) el.classList.toggle('is-disabled', !_onbAuth.enabled);
     });
     const skip = document.getElementById('onbSkipBtn');
-    if (skip) {
-      skip.style.background = _onbAuth.enabled ? 'transparent' : 'var(--accent)';
-      skip.style.borderColor = _onbAuth.enabled ? 'var(--border)' : 'var(--accent)';
-      skip.style.color = _onbAuth.enabled ? 'var(--muted)' : '#fff';
-    }
+    if (skip) skip.classList.toggle('is-primary', !_onbAuth.enabled);
     _onbValidateAuth();
   }
 
