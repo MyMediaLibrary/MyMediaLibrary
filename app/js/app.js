@@ -2872,9 +2872,9 @@ let allItems=[], categories=[], groups=[];
         }).join('')
       : '<div style="color:var(--muted);font-size:12px;padding:8px 0">' + t('dashboard.no_scans') + '</div>';
 
-    const activityCard = '<div class="stats-block" style="padding:var(--space-3)">'
-      + '<div class="spread" style="margin-bottom:10px">'
-      + '<span style="font-weight:600;font-size:13px">' + t('dashboard.activity_title') + '</span>'
+    const activityCard = '<div class="card">'
+      + '<div class="card-head">'
+      + '<span class="card-title-lg">' + t('dashboard.activity_title') + '</span>'
       + '<button class="dash-link-btn" data-tab="history">Voir tout</button>'
       + '</div>'
       + activityRows
@@ -2883,9 +2883,9 @@ let allItems=[], categories=[], groups=[];
     // ── Recommendations summary ───────────────────────────
     let recoCard;
     if (!recos || !recos.items || !recos.items.length) {
-      recoCard = '<div class="stats-block" style="padding:var(--space-3)">'
-        + '<div class="spread" style="margin-bottom:10px">'
-        + '<span style="font-weight:600;font-size:13px">' + t('nav.recommendations') + '</span>'
+      recoCard = '<div class="card">'
+        + '<div class="card-head">'
+        + '<span class="card-title-lg">' + t('nav.recommendations') + '</span>'
         + '<button class="dash-link-btn" data-tab="recommendations">Voir tout</button>'
         + '</div>'
         + '<div style="color:var(--muted);font-size:12px">' + t('dashboard.no_recos') + '</div>'
@@ -2908,9 +2908,9 @@ let allItems=[], categories=[], groups=[];
         + '<span style="font-family:var(--font-mono)">' + count + '</span>'
         + '</div>'
       ).join('');
-      recoCard = '<div class="stats-block" style="padding:var(--space-3)">'
-        + '<div class="spread" style="margin-bottom:10px">'
-        + '<span style="font-weight:600;font-size:13px">' + t('nav.recommendations') + ' <span style="color:var(--muted);font-weight:400">' + ri.length + '</span></span>'
+      recoCard = '<div class="card">'
+        + '<div class="card-head">'
+        + '<span class="card-title-lg">' + t('nav.recommendations') + ' <span style="color:var(--muted);font-weight:400">' + ri.length + '</span></span>'
         + '<button class="dash-link-btn" data-tab="recommendations">Voir tout</button>'
         + '</div>'
         + rows2
