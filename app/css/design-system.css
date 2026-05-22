@@ -61,6 +61,12 @@
                     transparent 60%),
                   var(--bg);
 
+  /* Phase II.2.2 — Recommendation type color tokens */
+  --reco-quality:   var(--chart-2);   /* purple */
+  --reco-space:     var(--chart-4);   /* teal   */
+  --reco-languages: var(--chart-1);   /* accent */
+  --reco-series:    var(--chart-5);   /* yellow */
+
   /* Typographie */
   --font-body:    "Helvetica Neue", Helvetica, "Segoe UI", Arial, sans-serif;
   --font-display: "Helvetica Neue", Helvetica, "Segoe UI", Arial, sans-serif;

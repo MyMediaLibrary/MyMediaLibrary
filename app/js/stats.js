@@ -709,11 +709,11 @@
 
   function recommendationTypeColor(type, idx) {
     const colors = {
-      quality: '#7c6aff',
-      space: '#16a34a',
-      languages: '#0ea5e9',
-      series: '#f97316',
-      data: 'var(--muted-2)',
+      quality:   'var(--reco-quality)',
+      space:     'var(--reco-space)',
+      languages: 'var(--reco-languages)',
+      series:    'var(--reco-series)',
+      data:      'var(--muted-2)',
     };
     return colors[type] || getDep('PALETTE')[idx % getDep('PALETTE').length];
   }
