@@ -985,14 +985,19 @@ body {
 }
 
 /* Score chip (replaces quality badge position in poster) */
+/* border:none cancels the colored border injected by .quality-lvl-* from app.css */
 .score-chip {
   display: inline-flex; align-items: center;
   background: var(--ok); color: #fff;
   padding: 2px 6px; border-radius: 5px;
   font-size: 11px; font-weight: 600; font-family: var(--font-mono);
+  border: none;
 }
 .score-chip.warn   { background: var(--warn) }
 .score-chip.danger { background: var(--danger) }
+
+/* tl-size inside .sub: align with surrounding 11px text */
+.media-meta .sub .tl-size { font-size: 11px; height: auto; line-height: 1.4 }
 
 /* Resolution chip */
 .res-chip {
