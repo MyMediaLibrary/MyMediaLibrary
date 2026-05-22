@@ -242,13 +242,13 @@
     }
 
     // Type filter pills (sidebar + mobile panel)
-    var typeResetPill = e.target.closest('.provider-pill-reset');
-    if (typeResetPill) {
+    var typeResetPill = e.target.closest('.seg-pill:not([data-type])');
+    if (typeResetPill && typeResetPill.closest('#typeFilter, #typeFilterMobile')) {
       clickType('all');
       return;
     }
-    var typePill = e.target.closest('.provider-pill[data-type]');
-    if (typePill) {
+    var typePill = e.target.closest('.seg-pill[data-type]');
+    if (typePill && typePill.closest('#typeFilter, #typeFilterMobile')) {
       clickType(typePill.dataset.type);
       return;
     }

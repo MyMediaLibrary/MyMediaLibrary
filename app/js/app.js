@@ -2078,7 +2078,7 @@ let allItems=[], categories=[], groups=[];
 
   function syncTypePills() {
     ['#typeFilter', '#typeFilterTop', '#typeFilterMobile'].forEach(sel => {
-      document.querySelectorAll(sel + ' .provider-pill').forEach(p => {
+      document.querySelectorAll(sel + ' .seg-pill').forEach(p => {
         const t = p.dataset.type || 'all';
         p.classList.toggle('active', activeType === 'all' ? !p.dataset.type : t === activeType);
       });
