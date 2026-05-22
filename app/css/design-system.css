@@ -499,6 +499,119 @@ body {
 }
 
 
+/* =========================
+   H1 — SIDEBAR + TOPBAR
+   ========================= */
+
+/* ── H1.1  Sidebar surface — depth & panel feel ─────────────────────────── */
+.sidebar {
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.025) 0%, transparent 40%),
+    var(--surface);
+  box-shadow: 2px 0 12px rgba(0,0,0,.1);
+}
+[data-theme="light"] .sidebar {
+  background: var(--surface);
+  box-shadow: 2px 0 8px rgba(15,23,42,.06);
+}
+
+/* ── H1.1  Brand — more refined, less heavy ──────────────────────────────── */
+.sidebar-brand { padding: 16px 14px 12px }
+.brand-logo    { font-size: 17px; letter-spacing: -.4px }
+
+/* ── H1.1  Sidebar top — slightly more breathing room ───────────────────── */
+.sidebar-top { padding-bottom: 12px }
+
+/* ── H1.1  Stats bar — premium mini KPI ─────────────────────────────────── */
+.stat {
+  background:    var(--card);
+  border-color:  var(--border-soft);
+  border-radius: var(--r-sm);
+  padding:       7px 9px;
+  gap:           2px;
+}
+.stat-val   { font-family: var(--font-mono); font-size: 13px; line-height: 1.2 }
+.stat-label { font-size: 9px; letter-spacing: .06em }
+
+/* ── H1.2  Mini width — 68px (was 56px) ─────────────────────────────────── */
+:root { --sidebar-w: 68px }
+
+/* ── H1.2  Mini content collapse ─────────────────────────────────────────── */
+.sidebar.mini .stats-bar          { display: none }
+.sidebar.mini .sidebar-sort-reset { display: none }
+.sidebar.mini .scan-info          { display: none }
+
+/* ── H1.2  Mini layout — center all controls ─────────────────────────────── */
+.sidebar.mini .sidebar-bottom      { align-items: center }
+.sidebar.mini .sidebar-actions-row { flex-direction: column; align-items: center; gap: 6px }
+.sidebar.mini #sidebarToggle       { margin: 0 auto }
+
+/* ── H1.2  Mini icon buttons — 36 × 36, icon-only ───────────────────────── */
+.sidebar.mini #sidebarToggle,
+.sidebar.mini #sidebarSettingsBtn,
+.sidebar.mini #themeBtn {
+  width:           36px;
+  height:          36px;
+  padding:         0;
+  justify-content: center;
+}
+
+/* ── H1.1  Sidebar toggle — coherent with other icon buttons ─────────────── */
+#sidebarToggle {
+  border-radius: var(--r-sm);
+  border-color:  var(--border-soft);
+}
+
+/* ── H1.2  Icon button hover — smoother transition ──────────────────────── */
+.icon-btn {
+  transition: background .15s ease, color .15s ease, border-color .15s ease;
+}
+
+/* ── H1.3  Topbar — command bar feel ────────────────────────────────────── */
+.main-tabs     { padding: 0 20px; gap: 8px }
+.main-tabs-left { gap: 4px }
+
+/* ── H1.3  Tab buttons — pill style (no underline active indicator) ──────── */
+.tab-btn {
+  border-radius: var(--r-sm);
+  padding:       6px 14px;
+  font-size:     12px;
+  height:        32px;
+  display:       inline-flex;
+  align-items:   center;
+  white-space:   nowrap;
+}
+/* Override the 2px bottom-border active indicator from app.css with a full pill border */
+.tab-btn.active {
+  border: 1px solid var(--accent-20);
+}
+
+/* ── H1.3  Search bar — Raycast / Linear feel ────────────────────────────── */
+.sidebar-search-wrap input[type="search"] {
+  background:   var(--card);
+  border-color: var(--border-soft);
+  border-radius: var(--r-sm);
+  font-size:    12px;
+  padding:      7px 28px 7px 30px;
+  box-shadow:   inset 0 1px 3px rgba(0,0,0,.06);
+  transition:   border-color .15s ease, box-shadow .15s ease;
+}
+.sidebar-search-wrap input[type="search"]:focus {
+  border-color: var(--accent-40);
+  box-shadow:   0 0 0 3px var(--accent-08), inset 0 1px 3px rgba(0,0,0,.04);
+}
+
+/* ── H1.3  Right controls — uniform sizing & soft borders ────────────────── */
+.view-toggle { border-radius: var(--r-sm); border-color: var(--border-soft) }
+.view-btn    { padding: 5px 8px }
+.export-btn  {
+  border-radius: var(--r-sm);
+  border-color:  var(--border-soft);
+  height:        30px;
+  padding:       0 10px;
+  font-size:     11px;
+}
+
 /* ── QA FIXES ────────────────────────────────────────────────────────── */
 
 /* Scan log panel — border douce (oubli C11, cohérence avec tous les autres panels) */
