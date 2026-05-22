@@ -2749,15 +2749,15 @@ let allItems=[], categories=[], groups=[];
         return '<div class="scan-step">'
           + '<span style="min-width:130px;font-size:11px">' + p.label + '</span>'
           + '<div class="scan-step-bar"><div class="scan-step-bar-fill" style="width:' + pct + '%"></div></div>'
-          + '<span style="min-width:44px;text-align:right;font-size:11px;color:var(--muted)">' + fmtHistDur(pDur) + '</span>'
-          + (sum ? '<span style="font-size:11px;color:var(--muted);margin-left:8px">' + sum + '</span>' : '')
+          + '<span class="muted" style="min-width:44px;text-align:right;font-size:11px">' + fmtHistDur(pDur) + '</span>'
+          + (sum ? '<span class="muted" style="font-size:11px;margin-left:8px">' + sum + '</span>' : '')
           + '</div>';
       }).join('');
 
-      const summaryHTML = '<div style="font-size:12px;display:flex;flex-direction:column;gap:6px">'
-        + '<div style="display:flex;justify-content:space-between"><span style="color:var(--muted)">' + t('history.col.trigger') + '</span><span>' + trig + '</span></div>'
-        + '<div style="display:flex;justify-content:space-between"><span style="color:var(--muted)">Date</span><span>' + date + '</span></div>'
-        + '<div style="display:flex;justify-content:space-between"><span style="color:var(--muted)">' + t('history.col.duration') + '</span><span>' + dur + '</span></div>'
+      const summaryHTML = '<div class="col gap-2" style="font-size:12px">'
+        + '<div class="spread"><span class="muted">' + t('history.col.trigger') + '</span><span>' + trig + '</span></div>'
+        + '<div class="spread"><span class="muted">Date</span><span>' + date + '</span></div>'
+        + '<div class="spread"><span class="muted">' + t('history.col.duration') + '</span><span>' + dur + '</span></div>'
         + (item.error ? '<div style="color:var(--color-danger);font-size:11px;margin-top:4px">' + item.error + '</div>' : '')
         + '</div>';
 
@@ -2768,11 +2768,11 @@ let allItems=[], categories=[], groups=[];
         + '</div></div></td></tr>';
 
       return '<tr class="expandable" data-scan-id="' + item.id + '">'
-        + '<td style="color:var(--muted);font-size:11px">' + item.id + '</td>'
+        + '<td class="muted" style="font-size:11px">' + item.id + '</td>'
         + '<td style="font-size:12px">' + date + '</td>'
         + '<td><span class="pill" style="font-size:11px">' + trig + '</span></td>'
         + '<td><span class="pill ' + st + '" style="font-size:11px">' + stLabel + '</span></td>'
-        + '<td style="font-family:var(--font-mono);font-size:12px">' + dur + '</td>'
+        + '<td class="mono" style="font-size:12px">' + dur + '</td>'
         + '<td><span class="scan-expand-chevron">▸</span></td>'
         + '</tr>'
         + detailRow;
