@@ -302,7 +302,7 @@ test('auth password is configured through onboarding/settings and never via envi
   assert.doesNotMatch(authStepBlock, /display:none/, 'onboarding auth fields should remain visible when auth starts disabled');
   assert.match(authStepBlock, /const dis = _onbAuth\.enabled \? '' : ' disabled';/, 'onboarding auth fields should start disabled when auth is off');
   assert.match(authStepBlock, /const secondaryState = _onbAuth\.enabled \? '' : ' is-disabled';/, 'onboarding auth secondary content should start muted when auth is off');
-  assert.match(authStepBlock, /id="onbAuthDescription" class="onboarding-secondary'\+secondaryState\+'"/, 'onboarding auth description should use the secondary disabled state');
+  assert.match(authStepBlock, /id="onbAuthDescription" class="onboarding-secondary'\+secondaryState\+' onb-step-desc"/, 'onboarding auth description should use the secondary disabled state');
   assert.match(authStepBlock, /id="onbAuthFields" class="onboarding-secondary'\+secondaryState\+'"/, 'onboarding auth fields and rules should use the secondary disabled state');
   assert.match(authStepBlock, /id="onbAuthRules"/, 'onboarding auth should show per-rule validation feedback');
   assert.match(appCss, /\.onboarding-secondary\.is-disabled\{opacity:\.45\}/, 'onboarding should centralize disabled secondary content opacity in CSS');

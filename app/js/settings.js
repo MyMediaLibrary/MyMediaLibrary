@@ -1754,9 +1754,9 @@
 
   function _onbStep1HTML() {
     const folders = appConfig.folders || [];
-    let html = '<div style="margin-bottom:16px">'
-      + '<div style="font-family:var(--font-display);font-weight:700;font-size:18px;margin-bottom:4px">'+t('onboarding.step_folders_title')+'</div>'
-      + '<div style="font-size:13px;color:var(--muted)">'+t('onboarding.step_folders_desc')+'</div>'
+    let html = '<div class="onb-step-head">'
+      + '<div class="onb-step-title">'+t('onboarding.step_folders_title')+'</div>'
+      + '<div class="onb-step-desc">'+t('onboarding.step_folders_desc')+'</div>'
       + '</div>';
     if (!folders.length) {
       return html + '<div style="color:var(--muted);font-size:13px;text-align:center;padding:32px 0">'+t('onboarding.no_folders')+'</div>';
@@ -1843,9 +1843,9 @@
   function _onbStep2HTML() {
     const dis = _onbJsr.enabled ? '' : ' disabled';
     const disOp = _onbJsr.enabled ? '' : ';opacity:.45';
-    return '<div style="margin-bottom:16px">'
-      + '<div style="font-family:var(--font-display);font-weight:700;font-size:18px;margin-bottom:4px">'+t('onboarding.step_jsr_title')+'</div>'
-      + '<div style="font-size:13px;color:var(--muted)">'+t('onboarding.step_jsr_desc')+'</div>'
+    return '<div class="onb-step-head">'
+      + '<div class="onb-step-title">'+t('onboarding.step_jsr_title')+'</div>'
+      + '<div class="onb-step-desc">'+t('onboarding.step_jsr_desc')+'</div>'
       + '</div>'
       + '<div style="display:flex;flex-direction:column;gap:14px">'
       + '<div class="settings-row"><label class="settings-label">'+t('onboarding.jsr_enable')+'</label>'
@@ -1865,9 +1865,9 @@
     const recDisabled = !_onbFeatures.scoreEnabled;
     const recDisabledAttrs = recDisabled ? ' disabled' : '';
     const recDisabledStyle = recDisabled ? ';opacity:.45' : '';
-    return '<div style="margin-bottom:16px">'
-      + '<div style="font-family:var(--font-display);font-weight:700;font-size:18px;margin-bottom:4px">'+t('onboarding.step_features_title')+'</div>'
-      + '<div style="font-size:13px;color:var(--muted)">'+t('onboarding.step_features_desc')+'</div>'
+    return '<div class="onb-step-head">'
+      + '<div class="onb-step-title">'+t('onboarding.step_features_title')+'</div>'
+      + '<div class="onb-step-desc">'+t('onboarding.step_features_desc')+'</div>'
       + '</div>'
       + '<div style="display:flex;flex-direction:column;gap:14px">'
       + '<div class="settings-row">'
@@ -1893,9 +1893,9 @@
     const validation = _authPasswordValidation(_onbAuth.password, _onbAuth.confirm);
     const dis = _onbAuth.enabled ? '' : ' disabled';
     const secondaryState = _onbAuth.enabled ? '' : ' is-disabled';
-    return '<div style="margin-bottom:16px">'
-      + '<div style="font-family:var(--font-display);font-weight:700;font-size:18px;margin-bottom:4px">'+t('onboarding.step_auth_title')+'</div>'
-      + '<div id="onbAuthDescription" class="onboarding-secondary'+secondaryState+'" style="font-size:13px;color:var(--muted)">'+t('onboarding.step_auth_desc')+'</div>'
+    return '<div class="onb-step-head">'
+      + '<div class="onb-step-title">'+t('onboarding.step_auth_title')+'</div>'
+      + '<div id="onbAuthDescription" class="onboarding-secondary'+secondaryState+' onb-step-desc">'+t('onboarding.step_auth_desc')+'</div>'
       + '</div>'
       + '<div style="display:flex;flex-direction:column;gap:14px">'
       + '<div class="settings-row"><label class="settings-label">'+t('onboarding.auth_enable')+'</label>'
@@ -1919,9 +1919,9 @@
     if (nMovies)  rows.push('<b>'+nMovies+'</b> '+t(nMovies>1?'onboarding.summary_movies_pl':'onboarding.summary_movies',{n:nMovies}).replace(nMovies+' ',''));
     if (nTv)      rows.push('<b>'+nTv+'</b> '+t(nTv>1?'onboarding.summary_tv_pl':'onboarding.summary_tv',{n:nTv}).replace(nTv+' ',''));
     if (nIgnored) rows.push('<b>'+nIgnored+'</b> '+t(nIgnored>1?'onboarding.summary_ignored_pl':'onboarding.summary_ignored',{n:nIgnored}).replace(nIgnored+' ',''));
-    return '<div style="margin-bottom:16px">'
-      + '<div style="font-family:var(--font-display);font-weight:700;font-size:18px;margin-bottom:4px">'+t('onboarding.step_scan_title')+'</div>'
-      + '<div style="font-size:13px;color:var(--muted)">'+t('onboarding.step_scan_desc')+'</div>'
+    return '<div class="onb-step-head">'
+      + '<div class="onb-step-title">'+t('onboarding.step_scan_title')+'</div>'
+      + '<div class="onb-step-desc">'+t('onboarding.step_scan_desc')+'</div>'
       + '</div>'
       + '<div style="background:var(--bg);border-radius:10px;padding:16px 20px;font-size:13px;line-height:2">'
       + '<div>📁 '+(rows.length ? rows.join(', ') : '<span style="color:var(--muted)">'+t('onboarding.no_configured')+'</span>')+'</div>'
