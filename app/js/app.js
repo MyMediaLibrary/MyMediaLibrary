@@ -3775,7 +3775,7 @@ let allItems=[], categories=[], groups=[];
   function handleQualityBadgeLeave(el) {
     hideQualityTooltip();
     if (!enablePlot || isMobile()) return;
-    const card = el?.closest?.('.tl-card');
+    const card = el?.closest?.('.media-card');
     if (!card || !card.matches(':hover')) return;
     const plotText = (card.getAttribute('data-plot') || '').trim();
     if (plotText) showPlot(card, plotText, 0);
@@ -3944,13 +3944,13 @@ let allItems=[], categories=[], groups=[];
     if (!lib || lib._plotDelegated) return;
     lib._plotDelegated = true;
     lib.addEventListener('mouseover', function (e) {
-      const card = e.target.closest?.('.tl-card');
+      const card = e.target.closest?.('.media-card');
       if (!card || !card.dataset.plot) return;
-      if (e.relatedTarget?.closest?.('.tl-card') !== card) showPlot(card, card.dataset.plot);
+      if (e.relatedTarget?.closest?.('.media-card') !== card) showPlot(card, card.dataset.plot);
     });
     lib.addEventListener('mouseout', function (e) {
-      const card = e.target.closest?.('.tl-card');
-      if (card && e.relatedTarget?.closest?.('.tl-card') !== card) hidePlot();
+      const card = e.target.closest?.('.media-card');
+      if (card && e.relatedTarget?.closest?.('.media-card') !== card) hidePlot();
     });
   }
 
