@@ -1040,3 +1040,14 @@ body {
     gap: 12px;
   }
 }
+
+/* ── Phase II.1.4 — Mobile responsive for page-head + dashboard KPIs ─────── */
+/* page-head: stack vertically on narrow screens */
+@media (max-width: 640px) {
+  .page-head { flex-direction: column; align-items: flex-start; gap: 10px }
+  .page-head .actions { width: 100% }
+}
+/* dashboard-kpis: 4-col → 2-col on tablet */
+@media (max-width: 768px) {
+  .dashboard-kpis { grid-template-columns: repeat(2, 1fr) }
+}
