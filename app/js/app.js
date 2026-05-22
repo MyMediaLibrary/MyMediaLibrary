@@ -3119,31 +3119,53 @@ let allItems=[], categories=[], groups=[];
   }
   function cardHTML(item) {
     const plotText = (item.plot||'').trim();
-    const qualityBadge = qualityBadgeHTML(item);
-    const infoParts = [];
-    if (item.group) infoParts.push('<span class="tl-cat tl-pill-ellipsis" style="color:#a78bfa">'+escH(item.group)+'</span>');
-    infoParts.push('<span class="tl-size">'+escH(item.size)+'</span>');
-    if (item.type==='tv'&&item.season_count) infoParts.push('<span class="tl-cat">'+item.season_count+'S</span>');
-    if (item.type==='tv'&&item.episode_count) infoParts.push('<span class="tl-cat">'+item.episode_count+'ep</span>');
-    if (item.type!=='tv'&&item.file_count!==undefined&&item.file_count!==1) {
-      infoParts.push('<span class="tl-cat">'+(item.file_count>1?t('library.files_pl',{n:item.file_count}):t('library.files',{n:item.file_count}))+'</span>');
-    }
     const isAbsent = item.is_available === false || item.is_available === 0;
-    return '<div class="tl-card"'+(plotText?' data-plot="'+escH(plotText)+'"':'')+'>'
-      +(qualityBadge?'<div class="tl-quality">'+qualityBadge+'</div>':'')
-      + posterBlock(item)
-      +'<div class="tl-body">'
-        +'<div class="tl-title" title="'+escH(item.title)+'">'+escH(item.title)+'</div>'
-        +'<div class="tl-meta">'
-          +'<div class="tl-meta-row compact">'
-            +(item.year?'<span class="tl-cat">'+escH(String(item.year))+'</span>':'')
-            +'<span class="tl-cat">'+escH(item.category)+'</span>'
-            +(item.resolution?'<span class="res-badge res-'+escH(item.resolution)+'">'+escH(item.resolution)+'</span>':'')
-            +(isAbsent?'<span class="badge badge-absent">'+escH(t('badge.absent_from_disk'))+'</span>':'')
-          +'</div>'
-          +(infoParts.length ? '<div class="tl-meta-row tl-meta-row-ellipsis">'+infoParts.join('')+'</div>' : '')
-        +'</div>'
-        + providersBlock(item)
+
+    // Score chip — double-class keeps quality-badge + quality-lvl-X + data-quality-tooltip
+    // so the quality tooltip delegation in events.js still works unchanged.
+    const qLevel = getItemQualityLevel(item);
+    const chipVariant = (qLevel === 1 || qLevel === 2) ? ' danger' : qLevel === 3 ? ' warn' : '';
+    const scoreChip = qualityBadgeHTML(item, 'score-chip' + chipVariant);
+
+    // Resolution chip in overlay
+    const resChip = item.resolution
+      ? '<span class="res-chip">'+escH(item.resolution)+'</span>'
+      : '';
+
+    // Provider chip — first visible provider name, top-left of poster
+    let provChip = '';
+    if (enableSeerr) {
+      const visP = _itemVisProviders(item);
+      if (visP.length > 0) provChip = '<span class="provider-chip">'+escH(_pname(visP[0]))+'</span>';
+    }
+
+    // Poster image or empty (gradient placeholder via CSS)
+    const posterImg = item.poster
+      ? '<img src="'+escH(item.poster)+'" alt="" loading="lazy" decoding="async"/>'
+      : '';
+
+    // Overlay only if it has content
+    const overlayInner = scoreChip + resChip;
+    const overlay = overlayInner ? '<div class="poster-overlay">'+overlayInner+'</div>' : '';
+
+    // Sub-meta: year · category · seasons/ep · size · absent indicator
+    const subParts = [];
+    if (item.year) subParts.push('<span>'+escH(String(item.year))+'</span>');
+    subParts.push('<span>'+escH(item.category)+'</span>');
+    if (item.type==='tv' && item.season_count) subParts.push('<span>'+item.season_count+'S</span>');
+    if (item.type==='tv' && item.episode_count) subParts.push('<span>'+item.episode_count+'ep</span>');
+    subParts.push('<span class="tl-size">'+escH(item.size)+'</span>');
+    if (isAbsent) subParts.push('<span style="color:var(--color-danger);font-size:10px">'+escH(t('badge.absent_from_disk'))+'</span>');
+
+    return '<div class="media-card'+(isAbsent?' is-absent':'')+'"'+(plotText?' data-plot="'+escH(plotText)+'"':'')+'>'
+      +'<div class="media-poster">'
+        + posterImg
+        + provChip
+        + overlay
+      +'</div>'
+      +'<div class="media-meta">'
+        +'<div class="title" title="'+escH(item.title)+'">'+escH(item.title)+'</div>'
+        +'<div class="sub">'+subParts.join('')+'</div>'
       +'</div>'
     +'</div>';
   }
