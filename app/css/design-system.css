@@ -1119,3 +1119,7 @@ body {
 @media (max-width: 480px) {
   .dashboard-kpis { grid-template-columns: 1fr }
 }
+/* onboarding-inner: reduce horizontal padding on portrait phone */
+@media (max-width: 480px) {
+  .onboarding-inner { padding: 24px 20px }
+}
