@@ -629,7 +629,14 @@
       +'</div>';
   }
 
-  function getGenreLabel(key) {
+  // Theme-aware chart palette — CSS custom properties resolved at paint time.
+// Declared at module scope so all colorFn functions can reference it.
+const CHART_TOKENS = [
+  'var(--chart-1)', 'var(--chart-2)', 'var(--chart-3)',
+  'var(--chart-4)', 'var(--chart-5)', 'var(--chart-6)', 'var(--chart-7)',
+];
+
+function getGenreLabel(key) {
     if (key === STATS_GENRE_OTHERS_KEY) return getDep('t')('stats.others');
     return getDep('getGenreDisplay')(key);
   }
@@ -1005,12 +1012,7 @@
     window._buildCurveForPeriodGlobal   = (period) => buildCurveForPeriod(period, data.timeline);
 
     // ── Color helpers ────────────────────────────────────────
-    // CHART_TOKENS: theme-aware via CSS custom properties (Phase II.2.1).
-    // 7 entries — charts with >7 categories cycle back to token 1.
-    const CHART_TOKENS = [
-      'var(--chart-1)', 'var(--chart-2)', 'var(--chart-3)',
-      'var(--chart-4)', 'var(--chart-5)', 'var(--chart-6)', 'var(--chart-7)',
-    ];
+    // CHART_TOKENS defined at module scope (above renderGenresBlock).
     const categoryColorFn     = (k,idx) => CHART_TOKENS[idx % CHART_TOKENS.length];
     const codecColorFn        = (k,idx) => CHART_TOKENS[idx % CHART_TOKENS.length];
     const audioCodecColorFn   = (k,idx) => CHART_TOKENS[idx % CHART_TOKENS.length];
