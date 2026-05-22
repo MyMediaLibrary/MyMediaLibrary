@@ -168,7 +168,7 @@ body {
 
 /* Boutons du bas de sidebar */
 .sidebar-bottom .scan-btn {
-  border-radius: 8px;
+  border-radius: var(--r-sm);
   font-weight: 600;
 }
 .sidebar-bottom .icon-btn {
