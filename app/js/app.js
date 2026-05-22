@@ -2864,13 +2864,13 @@ let allItems=[], categories=[], groups=[];
       ? recentScans.map(h => {
           const st = histStatus(h);
           const stLabel = {ok:'OK',warn:t('common.scan_status.warn'),danger:t('common.scan_status.danger')}[st];
-          return '<div style="display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--border-soft);font-size:12px">'
+          return '<div class="row gap-2" style="padding:6px 0;border-bottom:1px solid var(--border-soft);font-size:12px">'
             + '<span class="pill ' + st + '" style="font-size:10px;min-width:44px;text-align:center">' + stLabel + '</span>'
-            + '<span style="color:var(--muted)">' + fmtRelDate(h.started_at) + '</span>'
+            + '<span class="muted">' + fmtRelDate(h.started_at) + '</span>'
             + '<span>' + histTrigger(h.trigger_type) + '</span>'
             + '</div>';
         }).join('')
-      : '<div style="color:var(--muted);font-size:12px;padding:8px 0">' + t('dashboard.no_scans') + '</div>';
+      : '<div class="muted" style="font-size:12px;padding:8px 0">' + t('dashboard.no_scans') + '</div>';
 
     const activityCard = '<div class="card">'
       + '<div class="card-head">'
@@ -2888,7 +2888,7 @@ let allItems=[], categories=[], groups=[];
         + '<span class="card-title-lg">' + t('nav.recommendations') + '</span>'
         + '<button class="dash-link-btn" data-tab="recommendations">Voir tout</button>'
         + '</div>'
-        + '<div style="color:var(--muted);font-size:12px">' + t('dashboard.no_recos') + '</div>'
+        + '<div class="muted" style="font-size:12px">' + t('dashboard.no_recos') + '</div>'
         + '</div>';
     } else {
       const ri = recos.items;
@@ -2903,9 +2903,9 @@ let allItems=[], categories=[], groups=[];
         [t('dashboard.recos.space'), space],
         [t('dashboard.recos.langs'), langs],
       ].map(([label, count]) =>
-        '<div style="display:flex;justify-content:space-between;font-size:12px;padding:4px 0;border-bottom:1px solid var(--border-soft)">'
-        + '<span style="color:var(--muted)">' + label + '</span>'
-        + '<span style="font-family:var(--font-mono)">' + count + '</span>'
+        '<div class="spread" style="font-size:12px;padding:4px 0;border-bottom:1px solid var(--border-soft)">'
+        + '<span class="muted">' + label + '</span>'
+        + '<span class="mono">' + count + '</span>'
         + '</div>'
       ).join('');
       recoCard = '<div class="card">'
