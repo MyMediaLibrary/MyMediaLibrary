@@ -254,7 +254,7 @@
     }
 
     // Availability filter pills
-    var availPill = e.target.closest('.provider-pill[data-availability-value]');
+    var availPill = e.target.closest('.seg-pill[data-availability-value]');
     if (availPill) {
       setAvailabilityFilter(availPill.dataset.availabilityValue);
       return;

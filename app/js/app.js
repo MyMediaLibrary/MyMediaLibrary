@@ -1784,13 +1784,13 @@ let allItems=[], categories=[], groups=[];
       const sec = document.getElementById(cid);
       if (!sec) return;
       const btns = opts.map(o =>
-        '<button type="button" class="provider-pill'+(activeAvailability === o.value ? ' active' : '')+
+        '<button type="button" class="seg-pill'+(activeAvailability === o.value ? ' active' : '')+
         '" data-availability-value="'+escH(o.value)+'">'+
         escH(t(o.labelKey))+'</button>'
       ).join('');
       sec.style.display = '';
       sec.innerHTML = '<div class="storage-block"><div class="storage-title">'+escH(t('filters.availability'))+'</div>'
-        +'<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">'+btns+'</div></div>';
+        +'<div class="filter-seg" style="margin-top:6px">'+btns+'</div></div>';
     });
   }
 
