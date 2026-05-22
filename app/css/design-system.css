@@ -1042,6 +1042,30 @@ body {
   }
 }
 
+/* ── Phase II.1.1 — Segmented controls (dormant — no HTML uses these yet) ─── */
+/* Source : tweaks-panel.jsx lignes 288–317 (filter-seg / seg-pill pattern) */
+.filter-seg {
+  display: flex; gap: 4px;
+  background: var(--panel-3, var(--card));
+  padding: 3px; border-radius: 9px;
+  border: 1px solid var(--border);
+  width: 100%; overflow: hidden;
+}
+.seg-pill {
+  flex: 1 1 0; min-width: 0;
+  background: transparent; border: none;
+  color: var(--text-2); font-size: 11.5px; font-weight: 500;
+  padding: 6px; border-radius: 6px;
+  cursor: pointer; white-space: nowrap;
+  overflow: hidden; text-overflow: ellipsis;
+  font-family: inherit;
+}
+.seg-pill:hover { color: var(--text) }
+.seg-pill.active {
+  background: var(--accent); color: var(--on-accent, #fff);
+  box-shadow: 0 1px 2px rgba(0,0,0,.15);
+}
+
 /* ── Phase II.1.4 — Mobile responsive for page-head + dashboard KPIs ─────── */
 /* page-head: stack vertically on narrow screens */
 @media (max-width: 640px) {
